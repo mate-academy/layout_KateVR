@@ -1,3 +1,80 @@
+// .field стоїть першим: правила йдуть від меншої специфічності до більшої
+// (вимога no-descending-specificity), далі в файлі є .contacts__form .field
+.field{
+  position: relative;
+
+  &__label{
+    pointer-events: none;
+
+    position: absolute;
+    top: 23%;
+
+    font-family: inter, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: $c-gray;
+
+    transition: top 0.3s, font-size 0.3s, color 0.3s;
+  }
+
+  &__input{
+    @include default-text;
+
+    resize: none;
+
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-bottom: 1px solid #2F2F2F;
+
+    background-color: transparent;
+    outline: none;
+
+    &--message{
+      height: 80px;
+      padding-top: 20px;
+    }
+
+    &:focus {
+      border-bottom-color: $c-accent;
+    }
+  }
+
+  &--error &__label {
+    color: #c00000;
+  }
+
+  &--error &__input {
+    border-bottom-color: #c00000;
+    caret-color: #c00000;
+  }
+
+  &__input:focus + &__label,
+  &__input:not(:placeholder-shown) + &__label {
+    top: -9%;
+    font-size: 12px;
+  }
+
+  &__input:focus + &__label {
+    color: $c-accent;
+  }
+
+  &--error &__input:focus + &__label {
+    color: #c00000;
+  }
+
+  // autofill має найбільшу специфічність, тому в самому кінці
+  &__input:-webkit-autofill,
+  &__input:-webkit-autofill:hover,
+  &__input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px $c-bg inset;
+    caret-color: $c-white;
+
+    -webkit-text-fill-color: $c-white;
+  }
+}
+
 .footer{
  background-color: $c-bg;
 
@@ -130,9 +207,13 @@ align-self: self-start;
 &__form{
 display: grid;
 grid-area:  1 / 2;
-grid-template-columns: 1fr 1fr;
+grid-template-columns: 1fr  1fr;
 grid-template-rows: repeat(4, auto) minmax(0, 50px) auto;
 row-gap: 24px;
+
+.field{
+    grid-column: 1 / 3;
+  }
 
   @include on(mobile){
   grid-column:  1 / 3;
@@ -169,7 +250,7 @@ row-gap: 24px;
   grid-row: 2;
   padding-bottom: 32px;
   }
-&--ancent{
+&--accent{
   font-weight: 400;
 color: $c-accent;
 }
@@ -208,41 +289,6 @@ row-gap: 11px;
  }
 }
 
- &__phone, &__email, &__name{
-height: 40px;
-
- }
-&__message{
- height: 80px;
-
-}
-
-
-
-&__message, &__phone, &__email, &__name{
-  resize: none;
-
-grid-column: 1 / 3;
-
-  border: none;
-  border-bottom: 1px solid #2F2F2F;
-
-  background-color: transparent;
- outline: none;
-
-&::placeholder{
-@include default-text;
-}
-  &:-webkit-autofill,
-  &:-webkit-autofill:hover,
-  &:-webkit-autofill:focus{
-    -webkit-box-shadow: 0 0 0 1000px $c-bg inset;
-    caret-color: $c-white;
-
-    -webkit-text-fill-color: $c-white;
-  }
-}
-
 &__link{
 @include default-text;
 
@@ -263,6 +309,8 @@ border-radius: 5px;
 background-color: $c-accent;
 
 @include lover-text;
+@include button-hover;
+@include button-disabled;
 
 @include on(mobile){
 grid-row: 5;
@@ -270,20 +318,45 @@ width: 280px;
 }
 }
 
-&__top{
-display: flex;
+
+&__top {
+  display: flex;
   grid-row: 6;
-justify-self: end;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
 
-width: 48px;
-height: 48px;
-border: 1px solid $c-accent;
-border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  border: 1px solid $c-accent;
+  border-radius: 50%;
 
-object-fit: none;
+  transition: background-color 0.3s, transform 0.3s;
 
-  @include on(mobile){
-  display:none;
+  &::before {
+    content: '';
+
+    width: 16px;
+    height: 10px;
+
+    background-color: $c-accent;
+
+    mask: url('../images/footer__top.svg') center / contain no-repeat;
+
+    transition: background-color 0.3s;
+  }
+
+  &:hover {
+    transform: scale(1.1);
+    background-color: $c-accent;
+
+    &::before {
+      background-color: $c-white;
+    }
+  }
+
+  @include on(mobile) {
+    display: none;
   }
 }
 }

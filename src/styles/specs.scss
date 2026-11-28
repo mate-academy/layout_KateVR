@@ -12,6 +12,9 @@ $line: linear-gradient($c-accent, $c-accent);
 
   @include on(tablet) {
     grid-template-columns: auto auto;
+    justify-content: center;
+     padding-block: 80px;
+
   }
 
   @include on(mobile) {
@@ -37,13 +40,13 @@ $line: linear-gradient($c-accent, $c-accent);
       justify-self: start;
       font-size: 21px;
     }
-    &--ancent {
+    &--accent {
       font-weight: 400;
       color: $c-accent;
     }
   }
 
-  &--card {
+  &__card {
     @include on(tablet) {
       display: none;
     }
@@ -61,6 +64,15 @@ $line: linear-gradient($c-accent, $c-accent);
     grid-column: 2;
     grid-row: 3 / 5;
     align-self: start;
+
+      @include on(tablet) {
+        grid-column: 2;
+        grid-row: 2 / 5;
+        justify-self: self-end;
+      &::before{
+      display: none;
+      }
+      }
 
     @include on(mobile) {
       grid-column: 1;
@@ -230,6 +242,7 @@ $line: linear-gradient($c-accent, $c-accent);
       border-radius: 50%;
 
       background-color: $c-accent;
+
       &::before,
       &::after {
         content: '';
@@ -243,10 +256,19 @@ $line: linear-gradient($c-accent, $c-accent);
         height: 1px;
 
         background-color: $c-white;
+
       }
       &::after {
         transform: translate(-50%, -50%) rotate(90deg);
+
       }
+       &:hover{
+        background-color: #07798B;
+         &::after {
+          transform: translate(-50%, -50%) rotate(0);
+        }
+
+        }
       &--sensor {
         top: 0;
         left: 25%;

@@ -116,6 +116,7 @@ max-width: 280px
 }
 &__play{
   @include lover-text;
+ @include play-button;
 
   cursor: pointer;
 
@@ -138,34 +139,13 @@ left: 0;
 order: 5;
  }
 
-  &::before {
-    content: '';
-    width: 61px;
-    height: 54px;
-    background: url('../images/play-icon.svg') center / contain no-repeat;
-  }
-
-  // лінії зверху й знизу
-  &::after {
-    content: '';
-
-    position: absolute;
-    inset: 11px 0 12px 61px; // починаються біля кола
-
-    border-block: 2px dotted $c-accent;
-
-    opacity: 0.45;
-
-    mask-image: linear-gradient(to right, #000 40%, transparent); // згасають праворуч
-  }
-
 }
 
 &__title{
   @include upper-text;
 
   text-transform: uppercase;
-  &--ancent{
+  &--accent{
   font-weight: 400;
 color: $c-accent;
   }

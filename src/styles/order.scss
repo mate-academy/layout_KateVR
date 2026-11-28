@@ -1,0 +1,504 @@
+@supports (appearance: base-select) {
+  // вмикаємо "стилізований" режим для поля і для списку
+  .order__select,
+  .order__select::picker(select) {
+    appearance: base-select;
+  }
+
+}
+
+.order{
+position: fixed;
+  z-index: 10;
+inset: 0;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+align-content: start;
+
+visibility: hidden;
+opacity: 0;
+background-image: $gradient-bg;
+
+ transition:   visibility 0.4s ease-in-out,   opacity 0.4s ease-in-out;
+ [hidden]{ display: none !important; }
+
+
+
+&__list{
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+column-gap: 192px;
+
+padding-top: 64px;
+padding-inline: max(44px, (  100% - 1192px) / 2 );
+
+@include on(tablet){
+grid-template-columns: repeat(3, 1fr);
+grid-template-rows: 1fr 1fr;
+column-gap: 0;
+
+padding-top: 30px;
+padding-inline: 30px;
+
+
+> .order__link:nth-child(2) > .order__link {
+  text-align: start;
+}
+> .order__link:nth-child(4) > .order__link {
+  text-align: end;
+}
+}
+
+  @include on(mobile){
+  padding-top: 20px;
+  padding-inline: 20px;
+     }
+}
+
+&__logo{
+  @include on(tablet){
+grid-column: 1;
+grid-row: 1;
+justify-self: start;
+  }
+
+}
+
+&__close{
+
+@include on(tablet){
+grid-column: 3;
+grid-row: 1;
+justify-self: end;
+}
+}
+
+
+  &__link{
+    display: grid;
+     row-gap: 5px;
+
+    @include lover-text;
+
+    padding: 0;
+    background: none;
+
+    @include on(tablet){
+    grid-row: 2;
+    }
+
+     @include on(mobile){
+   font-size: 12px;
+
+     }
+  &--complete{
+ @include on(mobile){
+    display: none;
+  }
+  }
+
+    &:disabled{
+      cursor: default;
+    }
+    &--active{
+      color: $c-accent;
+    &::after{
+    content: '';
+
+      justify-self: center;
+
+    width: 4px;
+   height: 4px;
+   border-radius: 50%;
+
+   background-color: $c-accent;
+
+   @include on(tablet){
+    content: '';
+    width: 100%;
+   height: 1px;
+   background-color: $c-accent;
+
+    }
+  }
+    }
+  }
+
+
+
+
+&__content{
+display: grid;
+grid-template-columns: 1fr 1fr;
+grid-template-rows: auto auto;
+align-content: center;
+align-self: center;
+
+min-height: calc(100vh - 150px);
+padding-inline: max(44px, (  100% - 1192px) / 2 );
+
+ @include on(tablet){
+grid-template-columns: min-content;
+grid-template-rows: repeat(3, auto) 60px auto;
+justify-self: center;
+padding-top: 40px;
+ }
+
+ @include on(mobile){
+grid-template-columns: minmax(0, 1fr);
+padding-inline: 16px;
+ }
+}
+
+&__photo{
+grid-column: 1;
+grid-row: 1 ;
+max-width: 500px;
+  height: auto;
+
+@include on(tablet){
+justify-self: center;
+}
+
+@include on(mobile){
+display: none;
+}
+}
+
+&__summary{
+display: flex;
+grid-area: 2 / 1;
+column-gap: 86px;
+padding-top: 40px;
+
+@include on(tablet){
+padding-bottom: 30px;
+padding-left: 20px;
+}
+
+@include on(mobile){
+grid-row:  1;
+}
+}
+
+&__quantity{
+display: grid;
+row-gap: 20px;
+}
+
+&__label{
+@include default-text;
+}
+
+&__select{
+@include custom-select;
+}
+
+
+  &__price{
+  display: grid;
+  row-gap: 20px;
+  }
+
+  &__amount{
+  @include upper-text;
+
+  font-weight: 500;
+  color: $c-accent;
+  }
+
+  &__submit{
+    @include lover-text;
+    @include button-hover;
+    @include button-disabled;
+
+    grid-column: 2;
+    grid-row: 2;
+    align-self: self-end;
+
+  width: 200px;
+height: 48px;
+border-radius: 5px;
+
+background-color: $c-accent;
+
+@include on(tablet){
+grid-column: 1;
+grid-row: 5;
+place-self: self-end center;
+min-width:  458px;
+}
+
+@include on(mobile){
+min-width: 280px;
+}
+  }
+
+&__form{
+grid-column: 2;
+grid-row: 1 ;
+
+@include on(tablet){
+grid-column: 1;
+grid-row: 3;
+}
+
+&--payment{
+display: grid;
+grid-template-columns: max-content ;
+grid-template-rows: repeat(3, auto);
+
+@include on(tablet){
+grid-template-rows: auto 20px auto 20px auto;
+justify-self: center;
+}
+
+@include on(mobile){
+grid-row: 2;
+grid-template-columns: minmax(0, 1fr);
+}
+
+.field{
+grid-column: 1 ;
+grid-row: 2;
+max-width: 440px;
+
+@include on(tablet){
+grid-row: 3;
+}
+}
+}
+}
+
+&__fields{
+display: grid;
+grid-template-columns: 1fr 1fr;
+grid-template-rows: repeat(4, 1fr);
+gap: 40px 20px;
+
+@include on(mobile){
+grid-template-columns: 1fr;
+grid-template-rows:repeat(8, 1fr) ;
+}
+}
+
+&__row{
+display:flex ;
+grid-column:1 ;
+grid-row: 3;
+column-gap: 70px;
+
+@include on(tablet){
+grid-row: 5;
+}
+}
+
+&__complete{
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+
+padding-top: 140px;
+}
+&__title{
+@include upper-text;
+
+font-size: 46px;
+
+@include on(tablet){
+text-align: center
+}
+
+@include on(mobile){
+font-size: 26px
+}
+}
+
+&__text{
+@include lover-text;
+
+padding-block: 36px 50px;
+font-size: 18px;
+font-weight: 400;
+
+@include on(tablet){
+text-align: center
+}
+
+@include on(mobile){
+font-size: 16px
+}
+}
+
+&__back{
+@include button-hover;
+@include lover-text;
+
+display: grid;
+align-items: center;
+justify-content: center;
+
+width: 200px;
+height: 48px;
+border-radius: 5px;
+
+background-color: $c-accent;
+
+@include on(tablet){
+width: 460px;
+}
+
+@include on(mobile){
+max-width: 280px
+}
+}
+}
+
+.field{
+
+&__select{
+@include custom-select;
+}
+
+
+}
+
+
+.card-number{
+  display: grid;
+grid-column: 1 ;
+grid-row: 1;
+  grid-template-columns: repeat(5, auto);
+  grid-template-rows: 1fr 1fr;
+  column-gap: 20px;
+justify-items: left;
+
+padding: 0;
+  border: none;
+
+@include on(mobile){
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+column-gap: 12px;
+}
+
+&__label{
+grid-column: 1 / 3;
+grid-row: 1;
+
+   font-family: inter, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+  color:$c-accent;
+}
+
+&__digits{
+@include default-text;
+
+grid-row: 2;
+
+width: 50px;
+height: 32px;
+border: none;
+border-bottom: 1px solid #2F2F2F;
+
+font-size: 20px;
+letter-spacing: 3px;
+
+background-color:transparent ;
+outline: none;
+
+&::placeholder{
+text-align: center;
+letter-spacing:4px;
+}
+
+&:focus{
+border-color: $c-accent;
+}
+}
+
+&__logo{
+grid-column: 5;
+grid-row: 2;
+}
+}
+
+.card-field{
+display: grid;
+
+
+&__label{
+    font-family: inter, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+  color:$c-gray ;
+
+
+}
+
+
+&__input{
+@include default-text;
+
+border: none;
+border-bottom: 1px solid #2F2F2F;
+
+font-size: 20px;
+letter-spacing: 3px;
+
+background-color: transparent;
+outline: none;
+
+    &::placeholder{
+  color: #2F2F2F;
+  letter-spacing: 2px;
+  }
+
+&:focus {
+      border-bottom-color: $c-accent;
+    }
+
+  &--cvv{
+  width: 40px;
+  text-align: center;
+  letter-spacing: 2px;
+  }
+  &--expiry{
+  width: 75px;
+  text-align: center;
+    letter-spacing: 2px;
+  }
+}
+
+&--error &__label {
+  color: #c00000;
+}
+
+&--error &__input {
+  border-bottom-color: #c00000;
+  caret-color: #c00000;
+}
+
+// autofill має найбільшу специфічність, тому в самому кінці
+&__input:-webkit-autofill,
+&__input:-webkit-autofill:hover,
+&__input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px $c-bg inset;
+  caret-color: $c-white;
+
+  -webkit-text-fill-color: $c-white;
+}
+}
+
+.order-toggle{
+display: none;
+}
+
+.order-toggle:checked ~ .order{
+visibility: visible;
+opacity: 1;
+}

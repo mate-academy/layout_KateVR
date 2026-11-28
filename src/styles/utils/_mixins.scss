@@ -43,6 +43,10 @@ $breakpoints: (
   font-weight: 900;
   line-height: 1;
   color: $c-white;
+    &--accent{
+    font-weight:400 ;
+    color: $c-accent;
+  }
 }
 
 @mixin hover-scale($scale: 1.04) {
@@ -83,6 +87,127 @@ transition: width 0.4s ease-in-out;
     opacity: 0.8;
  }
 }
+
+@mixin button-hover{
+transition: background-color 0.4s ease-in-out, color 0.4s ease-in-out  ;
+&:hover{
+color: $c-accent;
+background-color: $c-white;
+}
+}
+
+@mixin button-disabled{
+transition: background-color 0.4s ease-in-out, color 0.4s ease-in-out  ;
+&:disabled{
+color: $c-gray;
+background-color: $c-navy;
+}
+}
+
+@mixin play-button{
+
+  &::before {
+    content: '';
+    width: 61px;
+    height: 54px;
+    background: url('../images/play-icon.svg') center / contain no-repeat;
+  }
+
+  // лінії зверху й знизу
+  &::after {
+    content: '';
+
+    position: absolute;
+    inset: 11px 0 12px 61px; // починаються біля кола
+
+    border-block: 2px dotted $c-accent;
+
+    opacity: 0.45;
+
+    mask-image: linear-gradient(to right, #000 40%, transparent); // згасають праворуч
+  }
+&:hover{
+    &::before {
+    content: '';
+    width: 61px;
+    height: 54px;
+    background: url(../images/play__white.svg) center / contain no-repeat;
+  }
+  }
+}
+
+@mixin custom-select {
+  cursor: pointer;
+
+  // @supports можна писати всередині селектора, Sass винесе його нагору сам
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  height: 40px;
+  border: none;
+
+  color: $c-white;
+
+   background-color: $c-navy;
+  outline: none;
+
+  &::picker(select) {
+    border: none;
+
+    color: $c-white;
+
+    background-color: $c-navy;
+
+    position-area: bottom;
+    position-try-fallbacks: none;
+
+    &::-webkit-scrollbar { width: 2px; }
+    &::-webkit-scrollbar-track { background: transparent; }
+    &::-webkit-scrollbar-thumb {
+      border-radius: 2px;
+      background-color: $c-accent;
+    }
+  }
+
+  &::picker-icon {
+    position: absolute;
+    right: 8px;
+
+    font-size: 9px;
+    color: $c-accent;
+
+    transition: rotate 0.3s;
+  }
+
+  &:open::picker-icon {
+    rotate: -90deg;
+  }
+
+  option {
+    padding-block: 4px;
+    background-color: transparent;
+
+    &::checkmark { display: none; }
+
+    &:hover,
+    &:focus-visible,
+    &:checked {
+      color: $c-accent;
+      background-color: transparent;
+      outline: none;
+    }
+  }
+
+    @supports (appearance: base-select) {
+    &,
+    &::picker(select) {
+      appearance: base-select;
+    }
+  }
+}
+
 
 $c-gray: #929292;
 $c-accent: #05c2df; // бірюзовий: кнопки, акцентні слова, лінії, іконки

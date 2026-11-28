@@ -31,31 +31,6 @@ padding-block: 0;
 align-items: center;
 }
 
-&__lang{
-  display: flex;
-gap: 4px;
-  align-items: center;
-
-border: none;
-
-color: $c-accent;
-
-background: transparent;
-
-@include lover-text;
-
-@include on (tablet){
-display: none;
-}
-&::after{
-  content: '';
-  width: 8px;
-  height: 5px;
-background-image: url(../images/Polygon.svg);
-
-}
-}
-
 &__nav{
 display: grid;
 grid-column: 4  ;
@@ -80,7 +55,10 @@ display: none;
 }
 
 &__buy{
+display: flex;
+align-items: center;
 align-self: center;
+justify-content: center;
 
 width: 200px;
 height: 48px;
@@ -89,24 +67,108 @@ border-radius: 5px;
 background-color: $c-accent;
 
 @include lover-text;
+ @include button-hover;
 
-// @include on (tablet){
-// display: none;
-// }
 @include on (tablet){
 position: fixed;
-z-index: 5;
+z-index: 9;
 bottom: 3%;
 left: 50%;
 transform: translateX(-50%);
 
-display: none;
+
 
 width: 280px;
 }
 }
 
 
+}
+
+.lang {
+  display: flex;
+  align-items: center;
+
+  anchor-name: --lang;
+
+  @include on(tablet) {
+    display: none;
+  }
+
+  &__button {
+    cursor: pointer;
+
+    display: flex;
+    gap: 4px;
+    align-items: center;
+
+    padding: 0;
+    border: none;
+
+    color: $c-accent;
+
+    background: transparent;
+
+    &::after {
+      content: '';
+      width: 8px;
+      height: 5px;
+      background-image: url('../images/Polygon.svg');
+    }
+
+       &:focus {
+      color: $c-accent;
+    }
+
+    @include lover-text;
+  }
+
+  &__list {
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    max-height: 80px;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 5px;
+
+    background-color: $c-navy;
+
+    position-anchor: --lang;
+    position-area: bottom;
+
+    &::-webkit-scrollbar {
+      width: 2px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border-radius: 2px;
+      background-color: $c-accent;
+    }
+
+    &:popover-open {
+      display: grid;
+      row-gap: 10px;
+    }
+
+    // Firefox: точну ширину задати не можна, тільки thin
+    @supports not selector(::-webkit-scrollbar) {
+      scrollbar-color: $c-accent transparent;
+      scrollbar-width: thin;
+    }
+  }
+
+  &__link {
+    @include lover-text;
+
+    &:hover {
+      color: $c-accent;
+    }
+  }
 }
 
 .hero{
@@ -158,7 +220,7 @@ font-size: 26px;
 }
 
 
-&-ancent{
+&--accent{
   font-weight: 400;
 color: $c-accent;
 
@@ -227,26 +289,8 @@ left: 110px;
   left: 0;
   }
 
-  &::before {
-    content: '';
-    width: 61px;
-    height: 54px;
-    background: url('../images/play-icon.svg') center / contain no-repeat;
-  }
 
-  // лінії зверху й знизу
-  &::after {
-    content: '';
-
-    position: absolute;
-    inset: 11px 0 12px 61px; // починаються біля кола
-
-    border-block: 2px dotted $c-accent;
-
-    opacity: 0.45;
-
-    mask-image: linear-gradient(to right, #000 40%, transparent); // згасають праворуч
-  }
+  @include play-button;
 }
 &__bottom{
 display: grid;
@@ -286,9 +330,7 @@ grid-column: 3;
 grid-row: 2;
 justify-content: center;
 
-color: $c-accent;
-
-@include lover-text;
+color: $c-white;
 &::after{
 content: '';
 
@@ -298,8 +340,20 @@ bottom: -5px;
 width: 8px;
 height: 5px;
 
-background-image: url(../images/Polygon.svg);
+    background-color: $c-white;
+
+    mask: url('../images/Polygon.svg') center / contain no-repeat;
 }
+
+&:hover{
+color: $c-accent;
+&::after{
+background-color: $c-accent;
+}
+
+}
+
+@include lover-text;
 
 }
 }
@@ -331,6 +385,10 @@ display: none;
 }
 
 .help-toggle{
+display: none;
+}
+
+.faq-toggle{
 display: none;
 }
 
@@ -437,26 +495,48 @@ color: $c-accent;
  transform: translateX(-100%);
 
   display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto auto;
+  place-self: center center;
   align-items: center;
 
-  padding-inline: 10px;
+  max-width: 600px;
+ max-height: 600px;
+  padding-block: 70px;
+  padding-inline: 90px;
 
   visibility: hidden;
   background-color: $c-navy;
 
   transition:   visibility 0.4s ease-in-out,  transform 0.9s ease-in-out;
 
+ @include on(tablet){
+  overscroll-behavior: contain;
+  align-self: self-start;
+ }
 
+@include on(mobile){
+grid-template-columns: auto;
+grid-template-rows: repeat(4, auto);
+align-self: normal;
+padding-inline: 16px;
+}
 
 &__title{
   display: flex;
-justify-content: center;
-padding-top: 65px;
+grid-column:  1 / 3;
+grid-row: 1;
+justify-content: start;
+
 font-size: 21px;
 
 @include upper-text;
 
-&--ancent{
+@include on(mobile){
+grid-column: 1;
+}
+
+&--accent{
   font-weight: 400;
 color: $c-accent;
 }
@@ -464,8 +544,16 @@ color: $c-accent;
 
 &__text{
 @include default-text;
-&--ancent{
+
+grid-column: 1 / 3;
+grid-row: 2;
+padding-block: 50px 20px;
+&--accent{
 color: $c-accent;
+}
+
+@include on(mobile){
+grid-column: 1;
 }
 }
 
@@ -473,23 +561,176 @@ color: $c-accent;
 display: grid;
 grid-template-rows: repeat(3, 1fr);
 row-gap: 20px;
+
+@include on(mobile){
+padding-bottom: 30px
+}
 }
 
 &__link{
 @include default-text;
 
+grid-column: 2;
+grid-row: 3;
 color: $c-accent;
+
+@include on(mobile){
+grid-column: 1;
+grid-row: 3;
+}
 }
 
 &__contacts{
 display: grid;
+grid-column: 1;
+grid-row: 3;
 grid-template-rows: repeat(3, 1fr);
 row-gap: 10px;
+
+@include on(mobile){
+grid-row: 4
+}
 }
 
 &__contact{
 @include default-text;
 }
+}
+
+.faq{
+  position: fixed;
+    z-index: 10;
+  inset: 0;
+  transform: translateX(100%);
+
+   display: grid;
+   grid-template-columns: auto;
+   grid-template-rows: repeat(5, max-content) 1fr;
+   row-gap: 13px;
+  place-self: center center;
+
+  width: 800px;
+  height: 600px;
+   padding-block: 55px 40px;
+   padding-inline: 90px;
+
+  visibility: hidden;
+  background-color: $c-navy;
+
+  transition:   visibility 0.4s ease-in-out,  transform 0.9s ease-in-out;
+
+  @include on(tablet){
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  box-sizing: border-box;
+  width: 100%;
+  height: 100vh;
+  }
+
+  @include on(mobile){
+  padding-inline: 16px;
+  }
+  &__title{
+  @include upper-text;
+
+  grid-area: 1 / 1;
+  justify-self: self-start;
+
+  max-width: 400px;
+  padding-bottom: 30px;
+
+  font-size: 32px;
+  }
+
+  &__content{
+  align-self: center;
+  padding: 16px 23px;
+ border: 1px solid $c-accent;
+
+    @include on(tablet){
+ max-width: 700px
+    }
+
+    @include on(mobile){
+    padding: 12px 18px;
+    }
+  }
+  &__question{
+  @include default-text;
+
+  display: flex;
+  justify-content: space-between;
+  color: $c-accent;
+  list-style: none;
+
+&::after {
+    content: '';
+
+    flex-shrink: 0;
+
+    width: 0;
+    height: 0;
+    border-color: transparent transparent transparent $c-accent;
+    border-style: solid;
+    border-width: 4px 0 4px 6px;
+
+    transition: transform 0.3s ease;
+
+  }
+}
+
+&__content[open] &__question::after {
+  transform: rotate(90deg);
+}
+
+&__text{
+@include default-text;
+
+padding-block: 20px;
+}
+
+&__date{
+@include default-text;
+
+font-size: 14px;
+color: #545454;
+}
+
+&__more{
+@include default-text;
+
+place-self: self-end center;
+font-weight: 500;
+
+&::after{
+content: '';
+
+  display: flex;
+row-gap: 7px ;
+justify-self: center;
+
+width: 9px;
+height: 6px;
+
+background-color: $c-white;
+clip-path: polygon( 100% 0 ,  50% 100%,  0 0  );
+
+transition: background-color 0.3s ease-in-out color 0.3s ease-in-out ;
+}
+&:hover{
+  color: $c-accent;
+ &::after{
+background-color: $c-accent;
+
+}
+}
+}
+}
+
+.faq-toggle:checked ~ .faq{
+transform:  translateX(0) ;
+visibility: visible;
 }
 
 .help-toggle:checked ~ .help{
