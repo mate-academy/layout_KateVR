@@ -91,7 +91,7 @@ contactsForm.addEventListener('input', () => updateButton(contactsButton, contac
 initForm(contactsForm, () => {
   contactsForm.reset();
   updateButton(contactsButton, contactsForm);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+
 });
 
 // ---------- кроки замовлення ----------
@@ -178,3 +178,17 @@ orderToggle.addEventListener('change', () => {
 });
 
 showStep(1);
+const videoToggle = document.querySelector('.video-toggle');
+const videoIframe = document.querySelector('.video__iframe');
+
+videoToggle.addEventListener('change', () => {
+  // src тільки поки модалка відкрита: при закритті відео зупиняється
+  videoIframe.src = videoToggle.checked ? videoIframe.dataset.src : '';
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && videoToggle.checked) {
+    videoToggle.checked = false;
+    videoToggle.dispatchEvent(new Event('change'));
+  }
+});
