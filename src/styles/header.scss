@@ -1,0 +1,749 @@
+.header{
+  display: grid;
+height: 100%;
+padding-inline: max(44px, (  100% - 1192px) / 2 );
+background-image: $gradient-bg;
+
+@include on (tablet){
+height: 100vh;
+}
+
+
+@include on (mobile){
+padding-inline: 16px;
+
+}
+&__top{
+display: grid;
+grid-template-columns: min-content min-content minmax(0, 760px)  min-content min-content;
+column-gap: 35px;
+padding-block: 60px 200px;
+
+@include on (tablet){
+padding-top: 30px;
+padding-block: 0;
+}
+
+}
+
+&__logo{
+  display: flex;
+align-items: center;
+}
+
+&__nav{
+display: grid;
+grid-column: 4  ;
+align-items: center;
+}
+
+&__list{
+display: flex;
+flex-direction: row;
+column-gap: 36px;
+justify-content:  center;
+
+@include on (tablet){
+display: none;
+}
+}
+
+&__link{
+
+@include lover-text;
+@include hover-outline
+}
+
+&__buy{
+display: flex;
+align-items: center;
+align-self: center;
+justify-content: center;
+
+width: 200px;
+height: 48px;
+border-radius: 5px;
+
+background-color: $c-accent;
+
+@include lover-text;
+ @include button-hover;
+
+@include on (tablet){
+position: fixed;
+z-index: 9;
+bottom: 3%;
+left: 50%;
+transform: translateX(-50%);
+
+
+
+width: 280px;
+}
+}
+
+
+}
+
+.lang {
+  display: flex;
+  align-items: center;
+
+  anchor-name: --lang;
+
+  @include on(tablet) {
+    display: none;
+  }
+
+  &__button {
+    cursor: pointer;
+
+    display: flex;
+    gap: 4px;
+    align-items: center;
+
+    padding: 0;
+    border: none;
+
+    color: $c-accent;
+
+    background: transparent;
+
+    &::after {
+      content: '';
+      width: 8px;
+      height: 5px;
+      background-image: url('../images/Polygon.svg');
+    }
+
+       &:focus {
+      color: $c-accent;
+    }
+
+    @include lover-text;
+  }
+
+  &__list {
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    max-height: 80px;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 5px;
+
+    background-color: $c-navy;
+
+    position-anchor: --lang;
+    position-area: bottom;
+
+    &::-webkit-scrollbar {
+      width: 2px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      border-radius: 2px;
+      background-color: $c-accent;
+    }
+
+    &:popover-open {
+      display: grid;
+      row-gap: 10px;
+    }
+
+    // Firefox: точну ширину задати не можна, тільки thin
+    @supports not selector(::-webkit-scrollbar) {
+      scrollbar-color: $c-accent transparent;
+      scrollbar-width: thin;
+    }
+  }
+
+  &__link {
+    @include lover-text;
+
+    &:hover {
+      color: $c-accent;
+    }
+  }
+}
+
+.hero{
+display: grid;
+grid-template-columns: auto  auto;
+align-items: center;
+
+@include on (mobile){
+grid-template-columns: auto;
+justify-content: center;
+}
+
+@include on(mobile){
+padding-bottom: 70px;
+}
+&__img{
+align-self: end ;
+max-width: 600px;
+height: auto;
+
+@include on (tablet){
+align-self: center;
+max-width: 400px;
+}
+
+@include on (mobile){
+order: 1;
+max-width: 300px;
+}
+}
+
+&__content{
+display: block;
+
+@include on (mobile){
+order: 2;
+}
+}
+
+&__title{
+  width: 100%;
+  max-width: 100%;
+font-size: 54px;
+
+@include upper-text;
+
+@include on (tablet){
+font-size: 26px;
+}
+
+
+&--accent{
+  font-weight: 400;
+color: $c-accent;
+
+@include on (tablet){
+display: block;
+}
+}
+}
+
+&__text{
+  display: flex;
+
+  max-width: 350px;
+padding-left: 110px;
+padding-block: 35px 30px;
+
+font-size: 20px;
+font-weight: 500;
+
+@include default-text;
+
+@include on (tablet){
+padding-left: 0;
+font-size: 16px;
+}
+
+@include on(mobile){
+padding-block: 30px 25px;
+}
+}
+
+&__price{
+display: block;
+padding-bottom: 45px;
+padding-left: 110px;
+font-size: 20px;
+
+@include lover-text;
+
+@include on (tablet){
+padding-left: 0;
+}
+
+@include on(mobile){
+padding-bottom: 35px;
+}
+}
+
+&__button {
+  @include lover-text;
+
+  cursor: pointer;
+
+  position: relative; // точка відліку для ліній
+left: 110px;
+
+  display: inline-flex;
+  align-items: center;
+
+  padding: 0 40px 0 0;
+  border: none;
+
+  background-color: transparent;
+
+  @include on (tablet){
+  left: 0;
+  }
+
+
+  @include play-button;
+}
+&__bottom{
+display: grid;
+grid-column: 1 / 3;
+grid-template-columns: max-content minmax(0, 500px) max-content minmax(0, 500px) min-content ;
+grid-template-rows: minmax(50px, 200px) max-content minmax(20px, 100px);
+
+@include on (tablet){
+display: none;
+}
+}
+
+&__controls{
+  display: flex;
+grid-column: 1;
+grid-row: 2;
+column-gap: 40px;
+&--right{
+  display: flex;
+  grid-column: 5;
+  grid-row: 2;
+  column-gap: 40px;
+}
+}
+
+&__link{
+  position: relative;
+
+  @include lover-text;
+  @include hover-outline;
+}
+&__more{
+  position: relative;
+
+  display: flex;
+grid-column: 3;
+grid-row: 2;
+justify-content: center;
+
+color: $c-white;
+&::after{
+content: '';
+
+position: absolute;
+bottom: -5px;
+
+width: 8px;
+height: 5px;
+
+    background-color: $c-white;
+
+    mask: url('../images/Polygon.svg') center / contain no-repeat;
+}
+
+&:hover{
+color: $c-accent;
+&::after{
+background-color: $c-accent;
+}
+
+}
+
+@include lover-text;
+
+}
+}
+
+
+
+.menu-toggle{
+  display: none;
+}
+
+.burger-toggle{
+display: none;
+
+@include on ( tablet){
+  position: absolute;
+  top: 60px;
+  right: 120px;
+  display: grid;
+}
+
+@include on (mobile){
+  top: 30px;
+right: 30px;
+}
+}
+
+.language-toggle{
+display: none;
+}
+
+.help-toggle{
+display: none;
+}
+
+.faq-toggle{
+display: none;
+}
+
+.menu{
+  display: none;
+
+@include on (tablet){
+  position: relative;
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+
+  display: grid;
+  align-items: center;
+
+  visibility: hidden;
+  opacity: 0;
+  background-color: $c-navy;
+
+  transition:   visibility 0.4s ease-in-out,   opacity 0.4s ease-in-out;
+}
+
+&__close{
+  position: absolute;
+  top: 60px;
+  right:120px;
+
+
+@include on (mobile){
+  top: 30px;
+right: 30px;
+}
+}
+
+&__list{
+display: grid;
+grid-template-columns: 1fr;
+grid-template-rows: repeat(7, 1fr);
+row-gap: 16px;
+
+}
+
+&__link{
+@include lover-text;
+
+display: inline-block;
+  padding-left: 140px;
+padding-block: 5px;
+font-size: 21px;
+&:hover{
+   width: 100%;
+  padding-block: 5px;
+color: $c-accent;
+  background-color: rgb(0 0 0 / 30%); // темніша смуга
+}
+}
+}
+
+.language{
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+ transform: translateY(-100%);
+
+      display: grid;
+    align-items: center;
+
+  visibility: hidden;
+  background-color: $c-navy;
+
+  transition:   visibility 0.4s ease-in-out,  transform 0.9s ease-in-out;
+
+  &__arrow{
+  position: absolute;
+  top: 33px;
+  left: 33px;
+  }
+
+  &__list{
+   display: grid;
+   row-gap: 19px;
+
+  }
+
+  &__link{
+  @include lover-text;
+
+display: inline-block;
+ padding-left: 150px;
+  padding-block: 5px;
+font-size: 21px;
+&:hover{
+   width: 100%;
+color: $c-accent;
+  background-color: rgb(0 0 0 / 30%); // темніша смуга
+}
+  }
+}
+
+.help{
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+ transform: translateX(-100%);
+
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto auto;
+  place-self: center center;
+  align-items: center;
+
+  max-width: 600px;
+ max-height: 600px;
+  padding-block: 70px;
+  padding-inline: 90px;
+
+  visibility: hidden;
+  background-color: $c-navy;
+
+  transition:   visibility 0.4s ease-in-out,  transform 0.9s ease-in-out;
+
+ @include on(tablet){
+  overscroll-behavior: contain;
+  align-self: self-start;
+ }
+
+@include on(mobile){
+grid-template-columns: auto;
+grid-template-rows: repeat(4, auto);
+align-self: normal;
+padding-inline: 16px;
+}
+
+&__title{
+  display: flex;
+grid-column:  1 / 3;
+grid-row: 1;
+justify-content: start;
+
+font-size: 21px;
+
+@include upper-text;
+
+@include on(mobile){
+grid-column: 1;
+}
+
+&--accent{
+  font-weight: 400;
+color: $c-accent;
+}
+}
+
+&__text{
+@include default-text;
+
+grid-column: 1 / 3;
+grid-row: 2;
+padding-block: 50px 20px;
+&--accent{
+color: $c-accent;
+}
+
+@include on(mobile){
+grid-column: 1;
+}
+}
+
+&__links{
+display: grid;
+grid-template-rows: repeat(3, 1fr);
+row-gap: 20px;
+
+@include on(mobile){
+padding-bottom: 30px
+}
+}
+
+&__link{
+@include default-text;
+
+grid-column: 2;
+grid-row: 3;
+color: $c-accent;
+
+@include on(mobile){
+grid-column: 1;
+grid-row: 3;
+}
+}
+
+&__contacts{
+display: grid;
+grid-column: 1;
+grid-row: 3;
+grid-template-rows: repeat(3, 1fr);
+row-gap: 10px;
+
+@include on(mobile){
+grid-row: 4
+}
+}
+
+&__contact{
+@include default-text;
+}
+}
+
+.faq{
+  position: fixed;
+    z-index: 10;
+  inset: 0;
+  transform: translateX(100%);
+
+   display: grid;
+   grid-template-columns: auto;
+   grid-template-rows: repeat(5, max-content) 1fr;
+   row-gap: 13px;
+  place-self: center center;
+
+  width: 800px;
+  height: 600px;
+   padding-block: 55px 40px;
+   padding-inline: 90px;
+
+  visibility: hidden;
+  background-color: $c-navy;
+
+  transition:   visibility 0.4s ease-in-out,  transform 0.9s ease-in-out;
+
+  @include on(tablet){
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  box-sizing: border-box;
+  width: 100%;
+  height: 100vh;
+  }
+
+  @include on(mobile){
+  padding-inline: 16px;
+  }
+  &__title{
+  @include upper-text;
+
+  grid-area: 1 / 1;
+  justify-self: self-start;
+
+  max-width: 400px;
+  padding-bottom: 30px;
+
+  font-size: 32px;
+  }
+
+  &__content{
+  align-self: center;
+  padding: 16px 23px;
+ border: 1px solid $c-accent;
+
+    @include on(tablet){
+ max-width: 700px
+    }
+
+    @include on(mobile){
+    padding: 12px 18px;
+    }
+  }
+  &__question{
+  @include default-text;
+
+  display: flex;
+  justify-content: space-between;
+  color: $c-accent;
+  list-style: none;
+
+&::after {
+    content: '';
+
+    flex-shrink: 0;
+
+    width: 0;
+    height: 0;
+    border-color: transparent transparent transparent $c-accent;
+    border-style: solid;
+    border-width: 4px 0 4px 6px;
+
+    transition: transform 0.3s ease;
+
+  }
+}
+
+&__content[open] &__question::after {
+  transform: rotate(90deg);
+}
+
+&__text{
+@include default-text;
+
+padding-block: 20px;
+}
+
+&__date{
+@include default-text;
+
+font-size: 14px;
+color: #545454;
+}
+
+&__more{
+@include default-text;
+
+place-self: self-end center;
+font-weight: 500;
+
+&::after{
+content: '';
+
+  display: flex;
+row-gap: 7px ;
+justify-self: center;
+
+width: 9px;
+height: 6px;
+
+background-color: $c-white;
+clip-path: polygon( 100% 0 ,  50% 100%,  0 0  );
+
+transition: background-color 0.3s ease-in-out color 0.3s ease-in-out ;
+}
+&:hover{
+  color: $c-accent;
+ &::after{
+background-color: $c-accent;
+
+}
+}
+}
+}
+
+.faq-toggle:checked ~ .faq{
+transform:  translateX(0) ;
+visibility: visible;
+}
+
+.help-toggle:checked ~ .help{
+transform: translateX(0);
+visibility: visible;
+}
+
+.language-toggle:checked ~ .language{
+transform: translateY(0);
+visibility: visible;
+}
+
+.menu-toggle:checked ~ .menu{
+visibility: visible;
+opacity: 1;
+}
