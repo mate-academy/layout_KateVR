@@ -1,9 +1,13 @@
-const TOTAL = 5;
-
 export function initSlider() {
   const slider = document.querySelector('.product__slider');
 
   if (!slider) {
+    return;
+  }
+
+  const total = slider.querySelectorAll('.product__slide').length;
+
+  if (!total) {
     return;
   }
 
@@ -12,27 +16,13 @@ export function initSlider() {
   const dots = document.querySelectorAll('.product__dot');
   const [prev, next] = document.querySelectorAll('.product__control');
 
-  for (let i = 0; i < TOTAL; i += 1) {
-    const item = document.createElement('li');
-    item.className = 'product__slide';
-
-    const img = document.createElement('img');
-    img.className = 'product__img';
-    img.src = 'src/images/product-photo.webp';
-    img.alt = 'KAT loco sensor on a belt';
-    img.loading = 'lazy';
-
-    item.appendChild(img);
-    slides.appendChild(item);
-  }
-
   let index = 0;
 
   function update() {
     slides.style.transform = `translateX(-${index * 100}%)`;
 
     if (counter) {
-      counter.textContent = `${index + 1}/${TOTAL}`;
+      counter.textContent = `${index + 1}/${total}`;
     }
 
     dots.forEach((dot, dotIndex) => {
@@ -41,12 +31,12 @@ export function initSlider() {
   }
 
   prev.addEventListener('click', () => {
-    index = (index - 1 + TOTAL) % TOTAL;
+    index = (index - 1 + total) % total;
     update();
   });
 
   next.addEventListener('click', () => {
-    index = (index + 1) % TOTAL;
+    index = (index + 1) % total;
     update();
   });
 

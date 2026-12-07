@@ -70,16 +70,18 @@ function clearError(field, control) {
 
 export function initForms() {
   document.querySelectorAll('form[novalidate]').forEach((form) => {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
+    if (!form.classList.contains('order__form')) {
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
 
-      if (!validateForm(form)) {
-        return;
-      }
+        if (!validateForm(form)) {
+          return;
+        }
 
-      resetForm(form);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+        resetForm(form);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
 
     form.addEventListener('input', (event) => {
       const control = event.target;
