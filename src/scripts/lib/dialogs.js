@@ -57,7 +57,7 @@ export function initDialogs() {
 
   document.querySelectorAll('dialog').forEach((dialog) => {
     dialog.addEventListener('click', (event) => {
-      if (event.target === dialog) {
+      if (event.target === dialog && dialog.id !== 'dialog-order') {
         dialog.close();
       }
     });

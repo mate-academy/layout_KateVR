@@ -835,24 +835,34 @@
     </dialog>
 
     <dialog class="order" id="dialog-order">
-      <div class="order__steps" aria-hidden="true">
-        <button class="order__step order__step--active" type="button">
-          Place Order
+      <div class="order__top">
+        <a class="order__logo" href="#top" aria-label="KatVR — home">
+          <img src="src/images/Logo.svg" alt="KatVR" />
+        </a>
+
+        <div class="order__steps">
+          <button class="order__step order__step--active" type="button">
+            Place Order
+          </button>
+          <button class="order__step" type="button">Pay</button>
+          <button class="order__step" type="button">Order complete</button>
+        </div>
+
+        <button
+          class="order__close"
+          type="button"
+          data-dialog-close
+          aria-label="Close"
+        >
+          <img src="src/images/close__menu.svg" alt="" aria-hidden="true" />
         </button>
-        <button class="order__step" type="button">Pay</button>
-        <button class="order__step" type="button">Order complete</button>
       </div>
 
-      <button
-        class="order__close"
-        type="button"
-        data-dialog-close
-        aria-label="Close"
+      <form
+        class="order__form order__form--shipping"
+        novalidate
+        data-step="1"
       >
-        <img src="src/images/close__menu.svg" alt="" aria-hidden="true" />
-      </button>
-
-      <form class="order__form" novalidate data-step="1">
         <img
           class="order__photo"
           src="src/images/hero_1.webp"
@@ -1006,8 +1016,15 @@
         </button>
       </form>
 
-      <form class="order__form" novalidate data-step="2" hidden>
+      <form
+        class="order__form order__form--payment"
+        novalidate
+        data-step="2"
+        hidden
+      >
         <div class="order__card">
+          <span class="order__card-label">Card number*</span>
+
           <div class="order__card-row">
             <input
               class="order__card-digit"
@@ -1079,7 +1096,7 @@
                 id="order-card-expiry"
                 name="card-expiry"
                 type="text"
-                placeholder="MM / YY"
+                placeholder=" "
                 maxlength="7"
                 required
                 inputmode="numeric"
@@ -1089,7 +1106,7 @@
                 data-msg-invalid="Format: MM / YY*"
               />
               <label class="field__label" for="order-card-expiry">
-                Expiration date*
+                Expiration date (MM / YY)*
               </label>
             </div>
 
@@ -1099,7 +1116,7 @@
                 id="order-card-cvv"
                 name="card-cvv"
                 type="text"
-                placeholder="000"
+                placeholder=" "
                 maxlength="3"
                 required
                 inputmode="numeric"
@@ -1108,7 +1125,9 @@
                 data-msg-empty="Please, fill CVV*"
                 data-msg-invalid="3 digits*"
               />
-              <label class="field__label" for="order-card-cvv">CVV*</label>
+              <label class="field__label" for="order-card-cvv">
+                CVV (3 digits)*
+              </label>
             </div>
           </div>
         </div>
