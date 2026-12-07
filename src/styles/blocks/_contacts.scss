@@ -1,0 +1,145 @@
+.contacts {
+  background-color: $c-bg-dark;
+}
+
+.contacts__container {
+  @include container;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: center;
+  padding-block: 150px 200px;
+
+  @include on-tablet {
+    padding-block: 130px 70px;
+  }
+
+  @include on-mobile {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+    padding-block: 50px;
+  }
+}
+
+.contacts__info {
+  align-self: start;
+}
+
+.contacts__label {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  color: $c-accent;
+}
+
+.contacts__title {
+  @include section-title;
+
+  padding-top: 13px;
+}
+
+.contacts__title-accent {
+  font-weight: 400;
+  color: $c-accent;
+}
+
+.contacts__text {
+  padding-block: 26px 76px;
+
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: $c-gray;
+
+  @include on-tablet {
+    padding-block: 50px 76px;
+  }
+
+  @include on-mobile {
+    padding-block: 26px 40px;
+  }
+}
+
+.contacts__address {
+  display: grid;
+  row-gap: 11px;
+  font-style: normal;
+}
+
+.contacts__link {
+  width: fit-content;
+
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: $c-gray;
+
+  transition: opacity $transition;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.contacts__form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 24px;
+
+  .field {
+    grid-column: 1 / -1;
+  }
+
+  @include on-mobile {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+}
+
+.contacts__submit {
+  grid-column: 1;
+
+  @include on-mobile {
+    align-self: center;
+    width: auto;
+  }
+}
+
+.contacts__top {
+  display: flex;
+  grid-column: 2;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+
+  width: 48px;
+  height: 48px;
+  border: 1px solid $c-accent;
+  border-radius: 50%;
+
+  transition:
+    background-color $transition,
+    transform $transition;
+
+  &::before {
+    content: '';
+
+    width: 16px;
+    height: 10px;
+
+    background-color: $c-accent;
+
+    mask: url('../images/footer__top.svg') center / contain no-repeat;
+
+    transition: background-color $transition;
+  }
+
+  &:hover {
+    transform: scale(1.1);
+    background-color: $c-accent;
+
+    &::before {
+      background-color: $c-white;
+    }
+  }
+}

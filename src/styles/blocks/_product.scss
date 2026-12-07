@@ -1,0 +1,186 @@
+.product {
+  background: $bg-gradient;
+}
+
+.product__container {
+  @include container;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 117px;
+  padding-block: 150px;
+
+  @include on-tablet {
+    column-gap: 40px;
+  }
+
+  @include on-mobile {
+    grid-template-columns: 280px;
+    justify-content: center;
+  }
+}
+
+.product__media {
+  display: grid;
+  grid-template-columns: min-content 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 12px 23px;
+
+  @include on-tablet {
+    grid-template-columns: minmax(0, 340px);
+    grid-template-rows: auto auto;
+  }
+
+  @include on-mobile {
+    display: contents;
+  }
+}
+
+.product__counter {
+  grid-column: 1;
+  grid-row: 1;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  color: $c-accent;
+
+  @include on-tablet {
+    display: none;
+  }
+}
+
+.product__slider {
+  overflow: hidden;
+  grid-column: 2;
+  grid-row: 1;
+  border-radius: $radius;
+
+  @include on-tablet {
+    grid-column: 1;
+  }
+
+  @include on-mobile {
+    grid-row: 2;
+    order: 2;
+  }
+}
+
+.product__slides {
+  display: flex;
+  transition: transform $transition;
+}
+
+.product__slide {
+  min-width: 100%;
+}
+
+.product__img {
+  width: 100%;
+  max-width: 340px;
+  height: 270px;
+  object-fit: cover;
+
+  @include on-mobile {
+    width: 280px;
+    height: 190px;
+  }
+}
+
+.product__dots {
+  display: none;
+
+  @include on-tablet {
+    display: flex;
+    grid-column: 1;
+    grid-row: 2;
+    column-gap: 6px;
+    justify-content: center;
+
+    padding-bottom: 30px;
+  }
+
+  @include on-mobile {
+    grid-row: 3;
+    order: 3;
+    padding-bottom: 0;
+    padding-block: 14px 20px;
+  }
+}
+
+.product__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: $c-gray;
+}
+
+.product__dot--active {
+  background-color: $c-white;
+}
+
+.product__controls {
+  display: flex;
+  grid-column: 2;
+  grid-row: 2;
+  column-gap: 103px;
+
+  @include on-tablet {
+    display: none;
+  }
+}
+
+.product__control {
+  @include lover-text;
+
+  @include hover-outline;
+
+  background-color: transparent;
+}
+
+.product__content {
+  @include on-mobile {
+    display: contents;
+  }
+}
+
+.product__title {
+  @include section-title;
+
+  text-transform: uppercase;
+
+  @include on-mobile {
+    order: 1;
+    padding-bottom: 20px;
+    text-align: start;
+  }
+}
+
+.product__title-accent {
+  font-weight: 400;
+  color: $c-accent;
+}
+
+.product__text {
+  max-width: 430px;
+  padding-block: 32px 42px;
+
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: $c-gray;
+
+  @include on-mobile {
+    order: 4;
+    max-width: 280px;
+    padding-block: 0 24px;
+  }
+}
+
+.product__play {
+  @include play-button;
+
+  @include on-mobile {
+    order: 5;
+  }
+}

@@ -1,0 +1,102 @@
+.header {
+  position: absolute;
+  z-index: $z-header;
+  top: 0;
+  right: 0;
+  left: 0;
+}
+
+.header__container {
+  @include container;
+
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  padding-top: 30px;
+}
+
+.header__logo {
+  display: block;
+  margin-right: auto;
+  line-height: 0;
+  transition: opacity $transition;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+.header__logo img {
+  width: 77px;
+  height: 16px;
+}
+
+.header__nav {
+  margin-left: auto;
+}
+
+.header__lang {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+
+  font-size: 16px;
+  font-weight: 500;
+  color: $c-accent;
+
+  transition: opacity $transition;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+.header__buy {
+  @extend %btn;
+}
+
+.header__burger {
+  display: none;
+}
+
+@include on-tablet {
+  .header__nav {
+    display: none;
+  }
+
+  .header__lang {
+    display: none;
+  }
+
+  .header__buy {
+    position: fixed;
+    z-index: 9;
+    bottom: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 280px;
+  }
+
+  .header__burger {
+    display: inline-flex;
+    margin-left: auto;
+    padding: 8px 0;
+    transition: opacity $transition;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}
+
+.nav__list {
+  display: flex;
+  gap: 40px;
+}
+
+.nav__link {
+  @include lover-text;
+
+  @include hover-outline;
+}
