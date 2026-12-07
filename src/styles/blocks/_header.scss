@@ -1,0 +1,90 @@
+.header {
+  position: absolute;
+  z-index: $z-header;
+  top: 0;
+  right: 0;
+  left: 0;
+}
+
+.header__container {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding-top: 24px;
+}
+
+.header__logo {
+  display: block;
+  margin-right: auto;
+  line-height: 0;
+}
+
+.header__logo img {
+  width: 77px;
+  height: 16px;
+}
+
+.header__nav {
+  display: none;
+}
+
+.header__lang {
+  display: none;
+}
+
+.header__buy {
+  display: none;
+}
+
+.header__burger {
+  display: inline-flex;
+  padding: 8px 0;
+  transition: opacity $transition;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+@include on-desktop {
+  .header__nav {
+    display: block;
+    margin-left: auto;
+  }
+
+  .header__lang {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+
+    font-size: 16px;
+    font-weight: 500;
+    color: $c-accent;
+
+    transition: opacity $transition;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  .header__buy {
+    display: inline-flex;
+  }
+
+  .header__burger {
+    display: none;
+  }
+}
+
+.nav__list {
+  display: flex;
+  gap: 40px;
+}
+
+.nav__link {
+  @extend %link;
+
+  font-size: 16px;
+  font-weight: 500;
+}

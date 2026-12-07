@@ -1,0 +1,82 @@
+.field {
+  position: relative;
+}
+
+.field__input {
+  width: 100%;
+  padding: 20px 0 8px;
+  border: none;
+  border-bottom: 1px solid $c-bg-gray;
+  border-radius: 0;
+
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  color: $c-white;
+
+  background: transparent;
+  outline: none;
+
+  transition: border-color $transition;
+
+  &::placeholder {
+    color: $c-gray;
+  }
+
+  &:focus {
+    border-color: $c-accent;
+  }
+}
+
+.field__input--textarea {
+  resize: none;
+  min-height: 88px;
+}
+
+.field__input--select {
+  cursor: pointer;
+  appearance: none;
+
+  option {
+    color: $c-bg-dark;
+  }
+}
+
+.field__label {
+  pointer-events: none;
+
+  position: absolute;
+  top: 20px;
+  left: 0;
+
+  font-size: 14px;
+  line-height: 1.5;
+  color: $c-gray;
+
+  transition: all $transition;
+}
+
+.field--select {
+  padding-top: 24px;
+}
+
+.field--select .field__label {
+  position: static;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.field--error .field__input {
+  border-color: $c-error;
+}
+
+.field--error .field__label {
+  color: $c-error;
+}
+
+.field__input:focus + .field__label,
+.field__input:not(:placeholder-shown) + .field__label {
+  top: 0;
+  font-size: 12px;
+  color: $c-accent;
+}

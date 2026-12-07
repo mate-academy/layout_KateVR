@@ -1,0 +1,65 @@
+.use-cases {
+  padding-block: 80px;
+  background-color: $c-bg-dark;
+}
+
+.use-cases__title {
+  @include section-title;
+
+  text-align: center;
+}
+
+.use-cases__title-accent {
+  color: $c-accent;
+}
+
+.use-cases__subtitle {
+  margin-top: 16px;
+  font-size: 14px;
+  color: $c-accent;
+  text-align: center;
+
+  @include on-desktop {
+    font-size: 16px;
+  }
+}
+
+.use-cases__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  margin-top: 50px;
+
+  @include on-tablet {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 30px;
+  }
+
+  @include on-desktop {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.card__icon {
+  width: 98px;
+  height: 81px;
+  margin-bottom: 24px;
+  transition: transform $transition;
+}
+
+.card:hover .card__icon {
+  transform: scale(1.15) translateY(-4px);
+}
+
+.card__title {
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.card__text {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+}

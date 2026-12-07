@@ -1,0 +1,68 @@
+.contacts {
+  padding-block: 80px;
+  background-color: $c-bg-dark;
+}
+
+.contacts__container {
+  @include on-desktop {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+}
+
+.contacts__label {
+  font-size: 14px;
+  color: $c-accent;
+}
+
+.contacts__title {
+  margin-top: 12px;
+
+  @include section-title;
+}
+
+.contacts__title-accent {
+  color: $c-accent;
+}
+
+.contacts__text {
+  margin-top: 20px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.contacts__address {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  margin-top: 30px;
+
+  font-style: normal;
+}
+
+.contacts__link {
+  width: fit-content;
+  color: $c-gray;
+  transition: color $transition;
+
+  &:hover {
+    color: $c-accent;
+  }
+}
+
+.contacts__form {
+  display: grid;
+  gap: 30px;
+  margin-top: 40px;
+
+  @include on-desktop {
+    margin-top: 0;
+  }
+}
+
+.contacts__submit {
+  justify-self: start;
+}

@@ -1,0 +1,59 @@
+.benefits {
+  padding-block: 80px;
+  background: $bg-gradient;
+}
+
+.benefits__title {
+  @include section-title;
+
+  text-align: center;
+}
+
+.benefits__title-accent {
+  color: $c-accent;
+}
+
+.benefits__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 50px;
+  margin-top: 50px;
+
+  @include on-desktop {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+}
+
+.benefits__item {
+  text-align: center;
+}
+
+.benefits__icon {
+  width: 98px;
+  height: 81px;
+  margin: 0 auto 24px;
+  transition: transform $transition;
+}
+
+.benefits__item:hover .benefits__icon {
+  transform: scale(1.15) rotate(-4deg);
+}
+
+.benefits__label {
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.benefits__text {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.benefits__buy {
+  display: flex;
+  margin: 50px auto 0;
+}

@@ -1,0 +1,35 @@
+.btn {
+  @extend %btn;
+}
+
+.btn--primary {
+  color: $c-white;
+  background-color: $c-accent;
+
+  &:hover {
+    color: $c-accent;
+    background-color: $c-white;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    transform: none;
+    color: $c-disabled-text;
+    background-color: $c-disabled-bg;
+  }
+}
+
+.btn--ghost {
+  border: 1px solid $c-stroke;
+  color: $c-white;
+  background-color: transparent;
+
+  &:hover {
+    border-color: $c-accent;
+    color: $c-accent;
+  }
+}

@@ -1,0 +1,132 @@
+.hero {
+  position: relative;
+
+  overflow: hidden;
+
+  padding-top: 120px;
+  padding-bottom: 30px;
+
+  background: $bg-gradient;
+}
+
+.hero__container {
+  position: relative;
+}
+
+.hero__title {
+  max-width: 480px;
+
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.3;
+  text-transform: uppercase;
+
+  @include on-desktop {
+    font-size: 46px;
+    line-height: 1.3;
+  }
+}
+
+.hero__title-accent {
+  color: $c-accent;
+}
+
+.hero__text {
+  max-width: 340px;
+  margin-top: 24px;
+
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+
+  margin-top: 30px;
+}
+
+.hero__price {
+  font-size: 18px;
+  font-weight: 500;
+  color: $c-white;
+
+  @include on-desktop {
+    font-size: 20px;
+  }
+}
+
+.hero__img {
+  width: 100%;
+  max-width: 620px;
+  margin: 40px auto 0;
+
+  @include on-desktop {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: 620px;
+    max-width: none;
+    margin: 0;
+  }
+}
+
+.hero__bar {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 30px;
+  align-items: center;
+
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid rgba($c-white, 0.1);
+
+  @include on-desktop {
+    margin-top: 80px;
+  }
+}
+
+.hero__bar-group {
+  display: flex;
+  gap: 30px;
+}
+
+.hero__bar-group--right {
+  margin-left: auto;
+}
+
+.hero__bar-link {
+  font-size: 16px;
+  font-weight: 500;
+  color: $c-white;
+  transition: color $transition;
+
+  &:hover {
+    color: $c-accent;
+  }
+}
+
+.hero__bar-more {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+
+  margin-left: auto;
+
+  font-size: 16px;
+  font-weight: 500;
+  color: $c-accent;
+
+  transition: opacity $transition;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}

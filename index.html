@@ -2,18 +2,1150 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0"
-    />
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KatVR</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100;400;500;700;900&display=swap"
       rel="stylesheet"
-      href="src/styles/main.scss"
     />
+
+    <link
+      rel="shortcut icon"
+      href="src/images/favicon/favicon.ico"
+      type="image/x-icon"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="src/images/favicon/favicon.svg"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="src/images/favicon/apple-touch-icon.png"
+    />
+
+    <link rel="stylesheet" href="src/styles/main.scss" />
+    <script src="src/scripts/main.js" type="module" defer></script>
   </head>
-  <body>
-    <h1>Hello Mate Academy</h1>
-    <script src="src/scripts/main.js"></script>
+
+  <body class="page">
+    <header class="header">
+      <div class="header__container container">
+        <a class="header__logo" href="#top" aria-label="KatVR — home">
+          <img src="src/images/Logo.svg" alt="KatVR" />
+        </a>
+
+        <nav class="nav header__nav">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a class="nav__link" href="#about">About</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="#tech">Tech</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="#benefits">Benefits</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </nav>
+
+        <button
+          class="header__lang"
+          type="button"
+          data-dialog-open="lang"
+          aria-label="Select language"
+        >
+          En
+          <img src="src/images/Polygon.svg" alt="" aria-hidden="true" />
+        </button>
+
+        <button
+          class="header__buy btn btn--primary"
+          type="button"
+          data-dialog-open="order"
+        >
+          Buy Now
+        </button>
+
+        <button
+          class="header__burger"
+          type="button"
+          data-dialog-open="menu"
+          aria-label="Open menu"
+        >
+          <img src="src/images/burger__menu.svg" alt="" aria-hidden="true" />
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="hero" id="top">
+        <div class="hero__container container">
+          <h1 class="hero__title">
+            The new start of
+            <span class="hero__title-accent">VR locomotion</span>
+          </h1>
+
+          <p class="hero__text">
+            Discover the most comprehensive VR Locomotion system, and unlock
+            infinite motion in any games on any platforms!
+          </p>
+
+          <div class="hero__actions">
+            <span class="hero__price">1200$</span>
+            <button
+              class="hero__buy btn btn--primary"
+              type="button"
+              data-dialog-open="order"
+            >
+              Buy Now
+            </button>
+            <button
+              class="hero__play btn btn--ghost"
+              type="button"
+              data-dialog-open="video"
+            >
+              Play Video
+            </button>
+          </div>
+
+          <img
+            class="hero__img"
+            src="src/images/hero_1.webp"
+            alt="KAT loco sensors"
+            width="1104"
+            height="595"
+          />
+
+          <div class="hero__bar">
+            <div class="hero__bar-group">
+              <button
+                class="hero__bar-link"
+                type="button"
+                data-dialog-open="faq"
+              >
+                FAQ
+              </button>
+              <button
+                class="hero__bar-link"
+                type="button"
+                data-dialog-open="help"
+              >
+                Help
+              </button>
+            </div>
+
+            <a class="hero__bar-more" href="#about">
+              More
+              <img src="src/images/Polygon.svg" alt="" aria-hidden="true" />
+            </a>
+
+            <div class="hero__bar-group hero__bar-group--right">
+              <button class="hero__bar-link" type="button">Previous</button>
+              <button class="hero__bar-link" type="button">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="use-cases">
+        <div class="use-cases__container container">
+          <h2 class="use-cases__title">
+            More than <span class="use-cases__title-accent">gaming!</span>
+          </h2>
+          <p class="use-cases__subtitle">
+            This also made for people who are interested in...
+          </p>
+
+          <ul class="use-cases__list">
+            <li class="use-cases__item card">
+              <img
+                class="card__icon"
+                src="src/images/benefits__student.svg"
+                alt=""
+                aria-hidden="true"
+              />
+              <h3 class="card__title">Education</h3>
+              <p class="card__text">
+                Create aducational simulations, trainings and much more with
+                unlimited virtual space and minimum physical space
+              </p>
+            </li>
+
+            <li class="use-cases__item card">
+              <img
+                class="card__icon"
+                src="src/images/benefits__skyline.svg"
+                alt=""
+                aria-hidden="true"
+              />
+              <h3 class="card__title">Real estate</h3>
+              <p class="card__text">
+                Desighn architectural projects in a deeply realistic
+                environment allowing visitors to freely walk around, and feel
+                their vibe
+              </p>
+            </li>
+
+            <li class="use-cases__item card">
+              <img
+                class="card__icon"
+                src="src/images/benefits__hand.svg"
+                alt=""
+                aria-hidden="true"
+              />
+              <h3 class="card__title">Fitness</h3>
+              <p class="card__text">
+                Combine business with pleasure, and discover countless ways to
+                stay fit while playing your favorite VR Games!
+              </p>
+            </li>
+
+            <li class="use-cases__item card">
+              <img
+                class="card__icon"
+                src="src/images/benefits__social.svg"
+                alt=""
+                aria-hidden="true"
+              />
+              <h3 class="card__title">Social interactions</h3>
+              <p class="card__text">
+                Hang out with your friends in the virtual world when you can't
+                meet space requirements
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="product" id="about">
+        <div class="product__container container">
+          <div class="product__media">
+            <p class="product__counter">1/5</p>
+
+            <div class="product__slider">
+              <ul class="product__slides"></ul>
+            </div>
+
+            <div class="product__dots" aria-hidden="true">
+              <span class="product__dot product__dot--active"></span>
+              <span class="product__dot"></span>
+              <span class="product__dot"></span>
+              <span class="product__dot"></span>
+              <span class="product__dot"></span>
+            </div>
+
+            <div class="product__controls">
+              <button class="product__control" type="button">Previous</button>
+              <button class="product__control" type="button">Next</button>
+            </div>
+          </div>
+
+          <div class="product__content">
+            <h3 class="product__title">
+              About <span class="product__title-accent">product</span>
+            </h3>
+            <p class="product__text">
+              KAT loco is a foot-based VR locomotion system that gives complete
+              physical control over lower-body actions, allowing you to freely
+              walk, run, and carry out just any other movement in virtual
+              reality.
+            </p>
+            <button
+              class="product__play btn btn--ghost"
+              type="button"
+              data-dialog-open="video"
+            >
+              Play Video
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="about">
+        <div class="about__container container">
+          <p class="about__label">Hello,</p>
+          <h3 class="about__title">
+            Nice to meet <span class="about__title-accent">you!</span>
+          </h3>
+          <p class="about__text">
+            KAT VR is an independent company dedicated to the research,
+            development, and sales of VR Locomotion products and solutions.
+            Founded in 2013, we have quickly grown to become one of the world's
+            leading professional suppliers of VR games' &amp; simulations'
+            equipment
+          </p>
+          <img
+            class="about__decor"
+            src="src/images/about-fon_5.webp"
+            alt=""
+            aria-hidden="true"
+            width="704"
+            height="350"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      <section class="specs" id="tech">
+        <div class="specs__container container">
+          <h3 class="specs__title">
+            Tech <span class="specs__title-accent">specs</span>
+          </h3>
+
+          <div class="specs__grid">
+            <article class="specs__card">
+              <h4 class="specs__label">Sensor</h4>
+              <p class="specs__text">
+                Weight: 35g/1.23oz each<br />
+                Dimension: 50mm/1.97in 24mm/0.94in<br />
+                Light: LED lights
+              </p>
+            </article>
+
+            <div class="specs__image">
+              <img
+                class="specs__photo"
+                src="src/images/sensor_2.webp"
+                alt="KAT loco sensor"
+                width="298"
+                height="294"
+                loading="lazy"
+              />
+            </div>
+
+            <article class="specs__card">
+              <h4 class="specs__label">Connection</h4>
+              <p class="specs__text">
+                Wireless: Bluetooth 4.2<br />
+                Signal range: 5m<br />
+                Receiver: USB 2.0 and above
+              </p>
+            </article>
+
+            <article class="specs__card">
+              <h4 class="specs__label">Batteries</h4>
+              <p class="specs__text">
+                Type: Lthium-lon polymer batteries<br />
+                Capacity: 370mAh<br />
+                Battery life: 10h of continuous use 150 hours on stand by<br />
+                Charging: Fast charging - 1 hour<br />
+                Charging voltage and current: 5V = 0.5A
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="benefits" id="benefits">
+        <div class="benefits__container container">
+          <h2 class="benefits__title">
+            Why <span class="benefits__title-accent">Kat Loco?</span>
+          </h2>
+
+          <ul class="benefits__list">
+            <li class="benefits__item">
+              <img
+                class="benefits__icon"
+                src="src/images/benefits-icon1.svg"
+                alt=""
+                aria-hidden="true"
+              />
+              <h3 class="benefits__label">Universally compatible</h3>
+              <p class="benefits__text">
+                KAT Loco offers universal compatibility across all major VR
+                headsets and platforms allowing you to play any VR game with
+                support for Free Locomotion
+              </p>
+            </li>
+
+            <li class="benefits__item">
+              <img
+                class="benefits__icon"
+                src="src/images/benefits-icon2.svg"
+                alt=""
+                aria-hidden="true"
+              />
+              <h3 class="benefits__label">VR/PC control panel</h3>
+              <p class="benefits__text">
+                Our Multifunctional Software allows for quick access to KAT
+                Loco's control panel both from a computer desktop, and directly
+                from your VR headset.
+              </p>
+            </li>
+
+            <li class="benefits__item">
+              <img
+                class="benefits__icon"
+                src="src/images/benefits-icon3.svg"
+                alt=""
+                aria-hidden="true"
+              />
+              <h3 class="benefits__label">Wireless sensors</h3>
+              <p class="benefits__text">
+                What makes it even more advanced, KAT Loco is entirely
+                wireless, and comes with a complete system of algorithms, super
+                durable batteries and more!
+              </p>
+            </li>
+          </ul>
+
+          <button
+            class="benefits__buy btn btn--primary"
+            type="button"
+            data-dialog-open="order"
+          >
+            Buy Now
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <section class="contacts" id="contact">
+        <div class="contacts__container container">
+          <div class="contacts__info">
+            <p class="contacts__label">Have any questions?</p>
+            <h3 class="contacts__title">
+              Get in <span class="contacts__title-accent">touch</span>
+            </h3>
+            <p class="contacts__text">
+              Our manager will reply you within 15 minutes
+            </p>
+
+            <address class="contacts__address">
+              <a class="contacts__link" href="tel:+8657186105373">
+                +86-0571-86105373
+              </a>
+              <a class="contacts__link" href="mailto:global@katvr.com">
+                global@katvr.com
+              </a>
+              <a class="contacts__link" href="mailto:overseas@katvr.com">
+                overseas@katvr.com
+              </a>
+            </address>
+          </div>
+
+          <form class="contacts__form" novalidate>
+            <div class="field">
+              <input
+                class="field__input"
+                id="contact-name"
+                name="name"
+                type="text"
+                placeholder=" "
+                required
+                data-msg-empty="Please, fill your name*"
+              />
+              <label class="field__label" for="contact-name">Name*</label>
+            </div>
+
+            <div class="field">
+              <input
+                class="field__input"
+                id="contact-email"
+                name="email"
+                type="email"
+                placeholder=" "
+                required
+                data-msg-empty="Please, fill your email*"
+                data-msg-invalid="Incorrect email format*"
+              />
+              <label class="field__label" for="contact-email">Email*</label>
+            </div>
+
+            <div class="field">
+              <input
+                class="field__input"
+                id="contact-phone"
+                name="phone"
+                type="tel"
+                placeholder=" "
+                required
+                pattern="\+?[0-9\s\-()]{10,18}"
+                data-msg-empty="Please, fill your phone*"
+                data-msg-invalid="Incorrect phone format*"
+              />
+              <label class="field__label" for="contact-phone">
+                Phone (e.g. +1 234 567 8900)*
+              </label>
+            </div>
+
+            <div class="field">
+              <textarea
+                class="field__input field__input--textarea"
+                id="contact-message"
+                name="message"
+                placeholder=" "
+              ></textarea>
+              <label class="field__label" for="contact-message">Message</label>
+            </div>
+
+            <button
+              class="contacts__submit btn btn--primary"
+              type="submit"
+            >
+              Contact Us
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <div class="footer__bottom">
+        <div class="footer__container container">
+          <a class="footer__logo" href="#top" aria-label="KatVR — home">
+            <img src="src/images/Logo.svg" alt="KatVR" />
+          </a>
+
+          <ul class="footer__list">
+            <li class="footer__item">
+              <a class="footer__link" href="#about">About</a>
+            </li>
+            <li class="footer__item">
+              <a class="footer__link" href="#tech">Tech</a>
+            </li>
+            <li class="footer__item">
+              <a class="footer__link" href="#benefits">Benefits</a>
+            </li>
+            <li class="footer__item">
+              <a class="footer__link" href="#contact">Contact</a>
+            </li>
+          </ul>
+
+          <div class="footer__socials">
+            <a
+              class="footer__social"
+              href="https://www.facebook.com/KatVR/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="KatVR on Facebook"
+            >
+              <svg viewBox="0 0 10 20" width="10" height="20" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M2.3 10.9v8.2h3.5v-8.2h3l.6-4.1h-3.6v-2.7h3.6v-4.1h-3.6c-1.9 0-3.5 1.8-3.5 4.1v2.7h-2.3v4.1h2.3z"
+                />
+              </svg>
+            </a>
+            <a
+              class="footer__social"
+              href="https://twitter.com/KatVR"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="KatVR on Twitter"
+            >
+              <svg viewBox="0 0 24 18" width="24" height="18" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M8.7 17.5c-1 0-2-.1-3.1-.2-1.8-.3-3.7-1.2-4.2-1.4l-1.4-.7 1.5-.5c1.6-.5 2.6-.8 3.9-1.3-1.3-.5-2.2-1.5-2.7-2.8l-.3-.9h.3c-.3-.2-.5-.5-.7-.7-.6-.8-.9-1.8-.8-2.7v-.9l.6.2c-.2-.4-.4-.8-.5-1.2-.3-1.1 0-2.3.6-3.3l.4-.8.7.7c2 2.2 4.6 3.5 7.7 3.9-.1-.8-.1-1.5.3-2.2.3-.8 1-1.5 1.8-2 1-.5 2.1-.8 3.3-.7 1.2.1 2.3.5 3.1 1.2.5-.1.8-.2 1.2-.3.3-.1.5-.2.9-.3l1.3-.5-.8 2.3h.2l1.4-.1-.9 1.1v.1c-.1.1-.2.2-1.3 1.6-.3.4-.5.8-.5 1.3.1 1.9-.1 3.5-.7 5-.5 1.3-1.4 2.5-2.6 3.4-1.4 1.2-3.2 2-5.3 2.4-1.1.2-2.2.3-3.4.3z"
+                />
+              </svg>
+            </a>
+            <a
+              class="footer__social"
+              href="https://www.youtube.com/@KatVR"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="KatVR on YouTube"
+            >
+              <svg viewBox="0 0 23 18" width="23" height="18" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M18.9 0h-15.7c-1.7 0-3.2 1.5-3.2 3.3v10.6c0 1.8 1.5 3.3 3.2 3.3h15.7c1.7 0 3.2-1.5 3.2-3.3v-10.6c0-1.8-1.5-3.3-3.2-3.3zm-11.1 13.2v-9l7.8 4.4-7.8 4.6zM9.1 6.4v4.5l3.9-2.3-3.9-2.2z"
+                />
+              </svg>
+            </a>
+            <a
+              class="footer__social"
+              href="https://www.instagram.com/katvr/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="KatVR on Instagram"
+            >
+              <svg viewBox="0 0 22 23" width="22" height="23" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M1.4 13.6c-.1.3-.1.7-.1 1 0 4.2 4.4 7.7 9.7 7.7 5.2 0 9.5-3.5 9.5-7.7 0-.3 0-.7-.1-1 .9-.5 1.4-1.4 1.4-2.5 0-1.5-1.1-2.7-2.5-2.7-.7 0-1.3.2-1.7.7-1.7-1.2-3.8-2-6.1-2.1l1.2-5.2 2.7 1.1c.1 1.5 1.2 2.7 2.6 2.7 1.4 0 2.5-1.3 2.5-2.8 0-1.6-1.1-2.8-2.5-2.8-1 0-1.8.6-2.3 1.5l-3.9-1.5-1.7 7c-2.2.1-4.3.9-5.8 2.1-.5-.5-1.1-.7-1.7-.7-1.5 0-2.6 1.2-2.6 2.7 0 1.1.5 2 1.4 2.5zm13.4-2.5c1 0 1.9 1 1.9 2.1 0 1.2-.9 2.1-1.9 2.1-1.1 0-1.9-.9-1.9-2.1 0-1.1.8-2.1 1.9-2.1zm-.3 6.2l.6 1.2c-1.2.7-2.7 1-4.1 1-1.5 0-3-.3-4.2-1l.5-1.2c2.1 1.1 5.2 1.1 7.2 0zm-7.5-6.2c1.1 0 2 1 2 2.1 0 1.2-.9 2.1-2 2.1-1 0-1.9-.9-1.9-2.1 0-1.1.9-2.1 1.9-2.1z"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <a class="footer__top" href="#top" aria-label="Back to top">
+            <img
+              src="src/images/footer__top.svg"
+              alt=""
+              aria-hidden="true"
+            />
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="menu" id="dialog-menu">
+      <div class="menu__header">
+        <a class="menu__logo" href="#top" aria-label="KatVR — home">
+          <img src="src/images/Logo.svg" alt="KatVR" />
+        </a>
+        <button
+          class="menu__close"
+          type="button"
+          data-dialog-close
+          aria-label="Close menu"
+        >
+          <img src="src/images/close__menu.svg" alt="" aria-hidden="true" />
+        </button>
+      </div>
+
+      <nav class="menu__nav">
+        <ul class="menu__list">
+          <li class="menu__item">
+            <a class="menu__link" href="#about">About</a>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="#tech">Tech</a>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="#benefits">Benefits</a>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="#contact">Contact</a>
+          </li>
+          <li class="menu__item">
+            <button
+              class="menu__link"
+              type="button"
+              data-dialog-open="lang"
+            >
+              Language
+            </button>
+          </li>
+          <li class="menu__item">
+            <button
+              class="menu__link"
+              type="button"
+              data-dialog-open="faq"
+            >
+              FAQ
+            </button>
+          </li>
+          <li class="menu__item">
+            <button
+              class="menu__link"
+              type="button"
+              data-dialog-open="help"
+            >
+              Help
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </dialog>
+
+    <dialog class="lang" id="dialog-lang">
+      <div class="lang__header">
+        <button
+          class="lang__back"
+          type="button"
+          data-dialog-close
+          aria-label="Back"
+        >
+          <img src="src/images/language__arrow.svg" alt="" aria-hidden="true" />
+        </button>
+        <button
+          class="lang__close"
+          type="button"
+          data-dialog-close
+          aria-label="Close"
+        >
+          <img src="src/images/close__menu.svg" alt="" aria-hidden="true" />
+        </button>
+      </div>
+
+      <ul class="lang__list">
+        <li class="lang__item">
+          <a class="lang__link lang__link--active" href="#">English</a>
+        </li>
+        <li class="lang__item">
+          <a class="lang__link" href="#">Arabic</a>
+        </li>
+        <li class="lang__item">
+          <a class="lang__link" href="#">Chinese (Simplified)</a>
+        </li>
+        <li class="lang__item">
+          <a class="lang__link" href="#">Chinese (Traditional)</a>
+        </li>
+        <li class="lang__item">
+          <a class="lang__link" href="#">French</a>
+        </li>
+        <li class="lang__item">
+          <a class="lang__link" href="#">German</a>
+        </li>
+        <li class="lang__item">
+          <a class="lang__link" href="#">Italian</a>
+        </li>
+        <li class="lang__item">
+          <a class="lang__link" href="#">Polish</a>
+        </li>
+        <li class="lang__item">
+          <a class="lang__link" href="#">Russian</a>
+        </li>
+        <li class="lang__item">
+          <a class="lang__link" href="#">Ukrainian</a>
+        </li>
+      </ul>
+    </dialog>
+
+    <dialog class="faq" id="dialog-faq">
+      <div class="faq__header">
+        <h2 class="faq__title">
+          Frequently asked
+          <span class="faq__title-accent">questions</span>
+        </h2>
+        <button
+          class="faq__close"
+          type="button"
+          data-dialog-close
+          aria-label="Close"
+        >
+          <img src="src/images/close__menu.svg" alt="" aria-hidden="true" />
+        </button>
+      </div>
+
+      <div class="faq__list">
+        <details class="faq__item" name="faq">
+          <summary class="faq__question">
+            What makes KAT loco different from other systems?
+          </summary>
+          <div class="faq__answer">
+            <p class="faq__text">
+              Despite being approached from many different angles, all
+              traditional VR Locomotion systems including roomscale,
+              teleportation, and free locomotion failed to provide an optimal
+              solution capable of integrating high immersion with convenience.
+              KAT loco does all of that without repeating their flaws.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item" name="faq">
+          <summary class="faq__question">
+            Will it decrease my motion sickness?
+          </summary>
+          <div class="faq__answer">
+            <p class="faq__text">
+              Our system offers a complete and versatile solution for an
+              affordable price what makes it a perfect choice for home-use. It
+              is also 100% user friendly, wireless, universally compatible,
+              and more! It even offers decoupled head and body directions!
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item" name="faq">
+          <summary class="faq__question">
+            Which VR headsets is it compatible with?
+          </summary>
+          <div class="faq__answer">
+            <p class="faq__text">
+              KAT Loco offers universal compatibility across all major VR
+              headsets and platforms allowing you to play any VR game with
+              support for Free Locomotion.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq__item" name="faq">
+          <summary class="faq__question">
+            Is it compatible with Oculus Quest?
+          </summary>
+          <div class="faq__answer">
+            <p class="faq__text">
+              Yes, KAT Loco supports Oculus Quest alongside other major
+              headsets and platforms.
+            </p>
+          </div>
+        </details>
+      </div>
+    </dialog>
+
+    <dialog class="help" id="dialog-help">
+      <div class="help__header">
+        <button
+          class="help__back"
+          type="button"
+          data-dialog-close
+          aria-label="Back"
+        >
+          <img src="src/images/language__arrow.svg" alt="" aria-hidden="true" />
+        </button>
+        <button
+          class="help__close"
+          type="button"
+          data-dialog-close
+          aria-label="Close"
+        >
+          <img src="src/images/close__menu.svg" alt="" aria-hidden="true" />
+        </button>
+      </div>
+
+      <h2 class="help__title">
+        How can we <span class="help__title-accent">help</span> you?
+      </h2>
+
+      <p class="help__text">
+        Welcome to our help center. Our goal is to make the process of getting
+        acquainted and purchase as easy and pleasant as possible. Need help
+        with your KAT VR loco product? Many product questions can be resolved
+        by reviewing our Product Support FAQs.
+      </p>
+
+      <ul class="help__list">
+        <li class="help__item">
+          <a class="help__link" href="#">Instruction manual</a>
+        </li>
+        <li class="help__item">
+          <a class="help__link" href="#">Where to go for a warranty</a>
+        </li>
+        <li class="help__item">
+          <a class="help__link" href="#">Service Policy</a>
+        </li>
+      </ul>
+
+      <address class="help__contacts">
+        <a class="help__contact" href="tel:+8657186105373">
+          +86-0571-86105373
+        </a>
+        <a class="help__contact" href="mailto:global@katvr.com">
+          global@katvr.com
+        </a>
+        <a class="help__contact" href="mailto:overseas@katvr.com">
+          overseas@katvr.com
+        </a>
+      </address>
+    </dialog>
+
+    <dialog class="order" id="dialog-order">
+      <div class="order__steps" aria-hidden="true">
+        <button class="order__step order__step--active" type="button">
+          Place Order
+        </button>
+        <button class="order__step" type="button">Pay</button>
+        <button class="order__step" type="button">Order complete</button>
+      </div>
+
+      <button
+        class="order__close"
+        type="button"
+        data-dialog-close
+        aria-label="Close"
+      >
+        <img src="src/images/close__menu.svg" alt="" aria-hidden="true" />
+      </button>
+
+      <form class="order__form" novalidate data-step="1">
+        <img
+          class="order__photo"
+          src="src/images/hero_1.webp"
+          alt="KAT loco"
+          width="1104"
+          height="595"
+        />
+
+        <div class="order__summary">
+          <label class="order__row" for="order-quantity">
+            <span class="order__label">Quantity</span>
+            <select class="order__select" id="order-quantity" name="quantity">
+              <option value="1" selected>1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </label>
+          <div class="order__row">
+            <span class="order__label">Price</span>
+            <span class="order__price">1200$</span>
+          </div>
+        </div>
+
+        <div class="order__fields">
+          <div class="field">
+            <input
+              class="field__input"
+              id="order-first-name"
+              name="first-name"
+              type="text"
+              placeholder=" "
+              required
+              autocomplete="given-name"
+              data-msg-empty="Please, fill your first name*"
+            />
+            <label class="field__label" for="order-first-name">
+              First name*
+            </label>
+          </div>
+
+          <div class="field">
+            <input
+              class="field__input"
+              id="order-last-name"
+              name="last-name"
+              type="text"
+              placeholder=" "
+              required
+              autocomplete="family-name"
+              data-msg-empty="Please, fill your last name*"
+            />
+            <label class="field__label" for="order-last-name">
+              Last name*
+            </label>
+          </div>
+
+          <div class="field">
+            <input
+              class="field__input"
+              id="order-email"
+              name="email"
+              type="email"
+              placeholder=" "
+              required
+              autocomplete="email"
+              data-msg-empty="Please, fill your email*"
+              data-msg-invalid="Incorrect email format*"
+            />
+            <label class="field__label" for="order-email">Email*</label>
+          </div>
+
+          <div class="field">
+            <input
+              class="field__input"
+              id="order-phone"
+              name="phone"
+              type="tel"
+              placeholder=" "
+              required
+              autocomplete="tel"
+              pattern="\+?[0-9\s\-()]{10,18}"
+              data-msg-empty="Please, fill your phone*"
+              data-msg-invalid="Incorrect phone format*"
+            />
+            <label class="field__label" for="order-phone">Phone*</label>
+          </div>
+
+          <div class="field field--select">
+            <label class="field__label" for="order-country">Country*</label>
+            <select
+              class="field__input field__input--select"
+              id="order-country"
+              name="country"
+              required
+            >
+              <option value="ua" selected>Ukraine</option>
+              <option value="pl">Poland</option>
+              <option value="de">Germany</option>
+              <option value="fr">France</option>
+            </select>
+          </div>
+
+          <div class="field field--select">
+            <label class="field__label" for="order-city">City*</label>
+            <select
+              class="field__input field__input--select"
+              id="order-city"
+              name="city"
+              required
+            >
+              <option value="" selected disabled hidden>Choose a city</option>
+              <option value="kyiv">Kyiv</option>
+              <option value="lviv">Lviv</option>
+              <option value="odesa">Odesa</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <input
+              class="field__input"
+              id="order-address"
+              name="address"
+              type="text"
+              placeholder=" "
+              required
+              autocomplete="address-line1"
+              data-msg-empty="Please, fill your address*"
+            />
+            <label class="field__label" for="order-address">Address*</label>
+          </div>
+
+          <div class="field">
+            <input
+              class="field__input"
+              id="order-address-2"
+              name="address-2"
+              type="text"
+              placeholder=" "
+              autocomplete="address-line2"
+            />
+            <label class="field__label" for="order-address-2">
+              Address 2
+            </label>
+          </div>
+        </div>
+
+        <button class="order__submit btn btn--primary" type="button">
+          Continue
+        </button>
+      </form>
+
+      <form class="order__form" novalidate data-step="2" hidden>
+        <div class="order__card">
+          <div class="order__card-row">
+            <input
+              class="order__card-digit"
+              name="card-1"
+              inputmode="numeric"
+              maxlength="4"
+              pattern="\d{4}"
+              placeholder="0000"
+              required
+              aria-label="Card number, digits 1 to 4"
+            />
+            <input
+              class="order__card-digit"
+              name="card-2"
+              inputmode="numeric"
+              maxlength="4"
+              pattern="\d{4}"
+              placeholder="0000"
+              required
+              aria-label="Card number, digits 5 to 8"
+            />
+            <input
+              class="order__card-digit"
+              name="card-3"
+              inputmode="numeric"
+              maxlength="4"
+              pattern="\d{4}"
+              placeholder="0000"
+              required
+              aria-label="Card number, digits 9 to 12"
+            />
+            <input
+              class="order__card-digit"
+              name="card-4"
+              inputmode="numeric"
+              maxlength="4"
+              pattern="\d{4}"
+              placeholder="0000"
+              required
+              aria-label="Card number, digits 13 to 16"
+            />
+            <img
+              class="order__card-logo"
+              src="src/images/visa.svg"
+              alt="Visa"
+            />
+          </div>
+
+          <div class="field">
+            <input
+              class="field__input"
+              id="order-card-holder"
+              name="card-holder"
+              type="text"
+              placeholder=" "
+              required
+              autocomplete="cc-name"
+              data-msg-empty="Please, fill card holder name*"
+            />
+            <label class="field__label" for="order-card-holder">
+              Card holder name*
+            </label>
+          </div>
+
+          <div class="order__row">
+            <div class="field">
+              <input
+                class="field__input"
+                id="order-card-expiry"
+                name="card-expiry"
+                type="text"
+                placeholder="MM / YY"
+                maxlength="7"
+                required
+                inputmode="numeric"
+                autocomplete="cc-exp"
+                pattern="(0[1-9]|1[0-2])\s?\/\s?\d{2}"
+                data-msg-empty="Please, fill expiration date*"
+                data-msg-invalid="Format: MM / YY*"
+              />
+              <label class="field__label" for="order-card-expiry">
+                Expiration date*
+              </label>
+            </div>
+
+            <div class="field">
+              <input
+                class="field__input"
+                id="order-card-cvv"
+                name="card-cvv"
+                type="text"
+                placeholder="000"
+                maxlength="3"
+                required
+                inputmode="numeric"
+                autocomplete="cc-csc"
+                pattern="\d{3}"
+                data-msg-empty="Please, fill CVV*"
+                data-msg-invalid="3 digits*"
+              />
+              <label class="field__label" for="order-card-cvv">CVV*</label>
+            </div>
+          </div>
+        </div>
+
+        <button class="order__submit btn btn--primary" type="button">
+          Purchase
+        </button>
+      </form>
+
+      <div class="order__complete" data-step="3" hidden>
+        <h2 class="order__complete-title">
+          Thank you for <span class="order__complete-accent">your</span> order!
+        </h2>
+        <p class="order__complete-text">
+          Your order has been placed and is being processed. You will receive
+          an email with the order details.
+        </p>
+        <button class="order__back btn btn--primary" type="button">
+          Back to homepage
+        </button>
+      </div>
+    </dialog>
+
+    <dialog class="video" id="dialog-video">
+      <div class="video__frame">
+        <iframe
+          class="video__iframe"
+          title="KAT loco: Complete Wearable Locomotion System"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <button
+        class="video__close"
+        type="button"
+        data-dialog-close
+        aria-label="Close video"
+      >
+        <img src="src/images/close__menu.svg" alt="" aria-hidden="true" />
+      </button>
+    </dialog>
   </body>
 </html>

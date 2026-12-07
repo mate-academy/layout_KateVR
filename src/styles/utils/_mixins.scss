@@ -1,6 +1,46 @@
-@mixin hover($_property, $_toValue) {
-  transition: #{$_property} 0.3s;
+@mixin on-tablet {
+  @media (min-width: $tablet) {
+    @content;
+  }
+}
+
+@mixin on-desktop {
+  @media (min-width: $desktop) {
+    @content;
+  }
+}
+
+@mixin hover($property, $toValue) {
+  transition: #{$property} $transition;
+
   &:hover {
-    #{$_property}: $_toValue;
+    #{$property}: $toValue;
+  }
+}
+
+@mixin container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-inline: $padding-mobile;
+
+  @include on-tablet {
+    padding-inline: $padding-tablet;
+  }
+
+  @include on-desktop {
+    padding-inline: $padding-desktop;
+  }
+}
+
+@mixin section-title {
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: $c-white;
+  text-transform: uppercase;
+
+  @include on-desktop {
+    font-size: 36px;
+    line-height: 1.2;
   }
 }
