@@ -1,59 +1,106 @@
 .benefits {
-  padding-block: 80px;
   background: $bg-gradient;
+}
+
+.benefits__container {
+  @include container;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .benefits__title {
   @include section-title;
 
+  grid-area: 1 / 2;
+  padding-block: 150px 80px;
   text-align: center;
+
+  @include on-tablet {
+    grid-area: 1 / 1;
+    padding-block: 90px 50px;
+  }
+
+  @include on-mobile {
+    text-align: start;
+  }
 }
 
 .benefits__title-accent {
+  font-weight: 400;
   color: $c-accent;
 }
 
 .benefits__list {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 50px;
-  margin-top: 50px;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 10px;
 
-  @include on-desktop {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
+  @include on-mobile {
+    grid-template-columns: 1fr;
   }
 }
 
 .benefits__item {
-  text-align: center;
+  display: grid;
+  justify-items: center;
+  padding-bottom: 70px;
+
+  @include on-mobile {
+    justify-items: start;
+  }
 }
 
 .benefits__icon {
-  width: 98px;
-  height: 81px;
-  margin: 0 auto 24px;
-  transition: transform $transition;
-}
+  @include hover-scale;
 
-.benefits__item:hover .benefits__icon {
-  transform: scale(1.15) rotate(-4deg);
+  justify-self: center;
+
+  @include on-mobile {
+    display: none;
+  }
 }
 
 .benefits__label {
-  font-size: 18px;
+  padding-block: 25px 37px;
+
+  font-size: 16px;
   font-weight: 900;
-  line-height: 1.2;
+  line-height: 1;
+  color: $c-white;
+  text-align: center;
   text-transform: uppercase;
+
+  @include on-mobile {
+    text-align: start;
+  }
 }
 
 .benefits__text {
-  margin-top: 12px;
   font-size: 16px;
+  font-weight: 400;
   line-height: 1.5;
+  color: $c-gray;
+  text-align: center;
+
+  @include on-tablet {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  @include on-mobile {
+    -webkit-line-clamp: 2;
+    text-align: start;
+  }
 }
 
 .benefits__buy {
-  display: flex;
-  margin: 50px auto 0;
+  @extend %btn;
+
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: 20px;
 }

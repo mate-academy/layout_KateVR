@@ -1,16 +1,28 @@
 .footer__bottom {
-  padding-block: 20px;
   background-color: #000;
 }
 
 .footer__container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
+  @include container;
+
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
+  height: 100px;
+
+  @include on-mobile {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    row-gap: 25px;
+    justify-items: center;
+
+    height: auto;
+    padding-block: 50px;
+  }
 }
 
 .footer__logo {
+  justify-self: start;
   line-height: 0;
 }
 
@@ -21,45 +33,41 @@
 
 .footer__list {
   display: flex;
-  flex-wrap: wrap;
-  gap: 30px;
-  margin-left: auto;
+  column-gap: 45px;
+  align-items: center;
+  justify-self: center;
+
+  @include on-mobile {
+    flex-direction: column;
+    row-gap: 15px;
+  }
 }
 
 .footer__link {
-  font-size: 14px;
-  color: $c-footer-link;
-  transition: color $transition;
+  @include lover-text;
 
-  &:hover {
-    color: $c-accent;
-  }
+  @include hover-outline;
+
+  font-size: 14px;
 }
 
 .footer__socials {
   display: flex;
-  gap: 20px;
+  column-gap: 25px;
   align-items: center;
+  justify-self: end;
+
+  color: $c-white;
 }
 
 .footer__social {
-  color: $c-footer-link;
+  color: $c-white;
   transition:
-    color $transition,
-    transform $transition;
+    color 0.5s,
+    transform 0.5s;
 
   &:hover {
-    transform: scale(1.15);
+    transform: translateY(-3px);
     color: $c-accent;
-  }
-}
-
-.footer__top {
-  display: inline-flex;
-  padding: 6px 0;
-  transition: transform $transition;
-
-  &:hover {
-    transform: translateY(-4px) scale(1.2);
   }
 }

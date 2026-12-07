@@ -7,10 +7,12 @@
 }
 
 .header__container {
+  @include container;
+
   display: flex;
-  gap: 24px;
+  gap: 30px;
   align-items: center;
-  padding-top: 24px;
+  padding-top: 30px;
 }
 
 .header__logo {
@@ -25,20 +27,18 @@
 }
 
 .header__nav {
-  display: none;
+  margin-left: auto;
 }
 
 .header__lang {
-  display: none;
-}
-
-.header__buy {
-  display: none;
-}
-
-.header__burger {
   display: inline-flex;
-  padding: 8px 0;
+  gap: 6px;
+  align-items: center;
+
+  font-size: 16px;
+  font-weight: 500;
+  color: $c-accent;
+
   transition: opacity $transition;
 
   &:hover {
@@ -46,34 +46,42 @@
   }
 }
 
-@include on-desktop {
+.header__buy {
+  @extend %btn;
+}
+
+.header__burger {
+  display: none;
+}
+
+@include on-tablet {
   .header__nav {
-    display: block;
-    margin-left: auto;
+    display: none;
   }
 
   .header__lang {
+    display: none;
+  }
+
+  .header__buy {
+    position: fixed;
+    z-index: 9;
+    bottom: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 280px;
+  }
+
+  .header__burger {
     display: inline-flex;
-    gap: 6px;
-    align-items: center;
-
-    font-size: 16px;
-    font-weight: 500;
-    color: $c-accent;
-
+    margin-left: auto;
+    padding: 8px 0;
     transition: opacity $transition;
 
     &:hover {
       opacity: 0.7;
     }
-  }
-
-  .header__buy {
-    display: inline-flex;
-  }
-
-  .header__burger {
-    display: none;
   }
 }
 
@@ -83,8 +91,7 @@
 }
 
 .nav__link {
-  @extend %link;
+  @include lover-text;
 
-  font-size: 16px;
-  font-weight: 500;
+  @include hover-outline;
 }

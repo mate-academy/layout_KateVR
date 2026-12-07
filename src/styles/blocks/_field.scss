@@ -2,35 +2,47 @@
   position: relative;
 }
 
+.field__label {
+  pointer-events: none;
+
+  position: absolute;
+  top: 23%;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: $c-gray;
+
+  transition:
+    top $transition,
+    font-size $transition,
+    color $transition;
+}
+
 .field__input {
+  resize: none;
+
   width: 100%;
-  padding: 20px 0 8px;
+  height: 40px;
   border: none;
   border-bottom: 1px solid $c-bg-gray;
-  border-radius: 0;
 
-  font-family: inherit;
   font-size: 16px;
+  font-weight: 400;
   line-height: 1.5;
   color: $c-white;
 
-  background: transparent;
+  background-color: transparent;
   outline: none;
 
-  transition: border-color $transition;
-
-  &::placeholder {
-    color: $c-gray;
-  }
-
   &:focus {
-    border-color: $c-accent;
+    border-bottom-color: $c-accent;
   }
 }
 
 .field__input--textarea {
-  resize: none;
-  min-height: 88px;
+  height: 80px;
+  padding-top: 20px;
 }
 
 .field__input--select {
@@ -42,41 +54,40 @@
   }
 }
 
-.field__label {
-  pointer-events: none;
-
-  position: absolute;
-  top: 20px;
-  left: 0;
-
-  font-size: 14px;
-  line-height: 1.5;
-  color: $c-gray;
-
-  transition: all $transition;
-}
-
-.field--select {
-  padding-top: 24px;
-}
-
 .field--select .field__label {
   position: static;
   display: block;
   margin-bottom: 4px;
 }
 
-.field--error .field__input {
-  border-color: $c-error;
-}
-
 .field--error .field__label {
   color: $c-error;
 }
 
+.field--error .field__input {
+  border-bottom-color: $c-error;
+  caret-color: $c-error;
+}
+
+.field__input:-webkit-autofill,
+.field__input:-webkit-autofill:hover,
+.field__input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px $c-bg-dark inset;
+  caret-color: $c-white;
+
+  -webkit-text-fill-color: $c-white;
+}
+
 .field__input:focus + .field__label,
 .field__input:not(:placeholder-shown) + .field__label {
-  top: 0;
+  top: -9%;
   font-size: 12px;
+}
+
+.field__input:focus + .field__label {
   color: $c-accent;
+}
+
+.field--error .field__input:focus + .field__label {
+  color: $c-error;
 }
