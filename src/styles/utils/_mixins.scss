@@ -43,7 +43,7 @@
 }
 
 @mixin hover-scale($scale: 1.04) {
-  transition: transform 0.3s ease;
+  transition: transform $transition;
 
   &:hover {
     transform: scale($scale);
@@ -53,7 +53,7 @@
 @mixin hover-outline {
   position: relative;
   opacity: 1;
-  transition: opacity 0.4s ease-in-out;
+  transition: opacity $transition;
 
   &::after {
     content: '';
@@ -68,7 +68,7 @@
 
     background-color: $c-accent;
 
-    transition: width 0.4s ease-in-out;
+    transition: width $transition;
   }
 
   &:hover::after {
@@ -82,8 +82,8 @@
 
 @mixin button-hover {
   transition:
-    background-color 0.4s ease-in-out,
-    color 0.4s ease-in-out;
+    background-color $transition,
+    color $transition;
 
   &:hover {
     color: $c-accent;

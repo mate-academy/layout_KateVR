@@ -40,13 +40,29 @@ export function initDialogs() {
     const link = event.target.closest('a[href^="#"]');
 
     if (link) {
+      const hash = link.getAttribute('href');
       const dialog = link.closest('dialog');
+      const isOpen = Boolean(dialog && dialog.open);
+      const isHome = link.hasAttribute('data-home');
 
-      if (dialog && dialog.open) {
+      if (hash === '#' && !isHome) {
         event.preventDefault();
-        const target = document.querySelector(link.getAttribute('href'));
 
+        return;
+      }
+
+      if (isOpen || isHome) {
+        event.preventDefault();
+      }
+
+      if (isOpen) {
         dialog.close();
+      }
+
+      if (isHome) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const target = document.querySelector(hash);
 
         if (target) {
           target.scrollIntoView({ behavior: 'smooth' });

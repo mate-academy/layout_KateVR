@@ -10,6 +10,11 @@
   align-items: center;
   height: 100px;
 
+  @include on-tablet {
+    height: auto;
+    padding-block: 38px 100px;
+  }
+
   @include on-mobile {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
@@ -17,7 +22,7 @@
     justify-items: center;
 
     height: auto;
-    padding-block: 50px;
+    padding-block: 50px 80px;
   }
 }
 
@@ -68,8 +73,8 @@
 .footer__social {
   color: $c-white;
   transition:
-    color 0.5s,
-    transform 0.5s;
+    color $transition,
+    transform $transition;
 
   &:hover {
     transform: translateY(-3px);
