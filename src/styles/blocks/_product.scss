@@ -24,6 +24,8 @@
   }
 
   &__cover-play {
+    cursor: pointer;
+
     position: absolute;
     top: 50%;
     left: 50%;
@@ -34,6 +36,12 @@
     border-radius: 50%;
 
     background: rgb(4 4 10 / 55%);
+
+    transition: box-shadow $transition;
+
+    &:hover {
+      box-shadow: 0 0 20px rgb(5 194 223 / 60%);
+    }
   }
 
   &__image {
@@ -58,9 +66,19 @@
   }
 
   &__play {
+    cursor: pointer;
+
     padding: 0;
     border: none;
+
     color: $c-text;
+
     background: none;
+
+    transition: color $transition;
+
+    &:hover {
+      color: $c-accent;
+    }
   }
 }
