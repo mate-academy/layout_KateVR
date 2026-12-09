@@ -60,7 +60,7 @@ document.addEventListener('keydown', (event) => {
 
 const form = document.querySelector('#contact-form');
 const formStatus = form.querySelector('.form__status');
-const phonePattern = /^\+?[0-9\s\-()]{7,18}$/;
+const phonePattern = /^\+?(?:[\s\-()]*\d){7,15}[\s\-()]*$/;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function validate(field) {

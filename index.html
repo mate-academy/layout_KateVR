@@ -427,6 +427,7 @@
               class="form__field"
               placeholder="Email* (name@example.com)"
               autocomplete="email"
+              pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}"
               required
             />
             <input
@@ -435,7 +436,7 @@
               class="form__field"
               placeholder="Phone* (+380501234567)"
               autocomplete="tel"
-              pattern="\+?[0-9\s\-\(\)]{7,18}"
+              pattern="\+?([\s\-\(\)]*\d){7,15}[\s\-\(\)]*"
               inputmode="tel"
               required
             />
