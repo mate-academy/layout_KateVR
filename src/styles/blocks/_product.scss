@@ -1,0 +1,51 @@
+.product {
+  padding: 60px 0;
+  background: linear-gradient(180deg, $c-bg-alt, $c-bg);
+
+  &__container {
+    @extend %container;
+
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    @include on-desktop {
+      flex-direction: row;
+      gap: 80px;
+      align-items: center;
+      padding-left: 180px;
+    }
+  }
+
+  &__media {
+    flex-shrink: 0;
+  }
+
+  &__image {
+    width: 100%;
+    max-width: 305px;
+    height: 205px;
+    object-fit: cover;
+  }
+
+  &__content {
+    max-width: 240px;
+
+    @include on-desktop {
+      max-width: 240px;
+    }
+  }
+
+  &__text {
+    margin: 24px 0;
+    font-size: 14px;
+    color: $c-muted;
+  }
+
+  &__play {
+    padding: 0;
+    border: none;
+    color: $c-text;
+    background: none;
+  }
+}
