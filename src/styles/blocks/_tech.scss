@@ -60,6 +60,7 @@
   &__name {
     position: relative;
 
+    width: fit-content;
     margin: 0 0 12px;
 
     font-family: $font-title;
@@ -68,7 +69,11 @@
     text-transform: uppercase;
 
     &::after {
-      content: '';
+      content: none;
+
+      @include on-desktop {
+        content: '';
+      }
 
       position: absolute;
       top: 50%;
