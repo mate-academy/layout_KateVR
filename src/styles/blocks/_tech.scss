@@ -1,0 +1,95 @@
+.tech {
+  padding: 60px 0;
+  background: $c-bg;
+
+  &__container {
+    @extend %container;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    justify-items: center;
+
+    @include on-desktop {
+      grid-template-areas:
+        '. . title'
+        'sensor image batteries'
+        'connection image batteries';
+      grid-template-columns: 1fr 260px 1fr;
+      gap: 24px 60px;
+      justify-items: start;
+    }
+  }
+
+  &__title {
+    @include on-desktop {
+      grid-area: title;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    max-width: 240px;
+
+    @include on-desktop {
+      grid-area: image;
+      align-self: center;
+    }
+  }
+
+  &__block {
+    width: 100%;
+
+    @include on-desktop {
+      &--sensor {
+        grid-area: sensor;
+      }
+
+      &--connection {
+        grid-area: connection;
+        padding-left: 60px;
+      }
+
+      &--batteries {
+        grid-area: batteries;
+        align-self: start;
+      }
+    }
+  }
+
+  &__name {
+    position: relative;
+
+    width: fit-content;
+    margin: 0 0 12px;
+
+    font-family: $font-title;
+    font-size: 16px;
+    font-weight: 900;
+    text-transform: uppercase;
+
+    &::after {
+      content: none;
+
+      @include on-desktop {
+        content: '';
+      }
+
+      position: absolute;
+      top: 50%;
+      left: calc(100% + 8px);
+
+      width: 40px;
+      height: 1px;
+
+      background: $c-accent;
+    }
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: $c-muted;
+  }
+}

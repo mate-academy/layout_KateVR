@@ -1,0 +1,63 @@
+.why {
+  padding: 60px 0;
+  text-align: center;
+  background: linear-gradient(135deg, $c-bg-alt, $c-bg 70%);
+
+  &__container {
+    @extend %container;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+
+    margin: 48px 0;
+    padding: 0;
+
+    list-style: none;
+
+    @include on-desktop {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+  }
+
+  &__icon {
+    cursor: pointer;
+
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+
+    transition:
+      transform $transition,
+      filter $transition;
+  }
+
+  &__icon:hover,
+  &__item:hover &__icon {
+    transform: translateY(-6px) scale(1.15);
+    filter: drop-shadow(0 6px 10px rgb(0 194 222 / 50%));
+  }
+
+  &__name {
+    margin: 0 0 12px;
+
+    font-family: $font-title;
+    font-size: 16px;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  &__text {
+    max-width: 260px;
+    margin: 0 auto;
+    font-size: 14px;
+    color: $c-muted;
+  }
+
+  &__button {
+    min-width: 140px;
+  }
+}

@@ -1,0 +1,103 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &__field {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    border-bottom: 1px solid #2a2a3a;
+
+    font: inherit;
+    font-size: 14px;
+    color: $c-text;
+
+    background: transparent;
+    outline: none;
+
+    transition: border-color $transition;
+
+    &::placeholder {
+      color: $c-muted;
+    }
+
+    &:hover,
+    &:focus {
+      border-color: $c-accent;
+    }
+
+    &:-webkit-autofill,
+    &:-webkit-autofill:hover,
+    &:-webkit-autofill:focus {
+      box-shadow: 0 0 0 1000px $c-bg inset;
+      caret-color: $c-text;
+      transition: background-color 9999s ease-out;
+
+      -webkit-text-fill-color: $c-text;
+    }
+
+    &--message {
+      resize: vertical;
+      min-height: 72px;
+    }
+
+    &.is-invalid {
+      border-color: #ff4d6d;
+    }
+  }
+
+  &__status {
+    min-height: 20px;
+    margin: 0;
+    font-size: 13px;
+    color: $c-accent;
+
+    &.is-error {
+      color: #ff4d6d;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+  }
+
+  &__button {
+    min-width: 142px;
+    border: none;
+  }
+}
+
+.to-top {
+  cursor: pointer;
+
+  position: relative;
+
+  width: 36px;
+  height: 36px;
+  border: 1px solid $c-accent;
+  border-radius: 50%;
+
+  transition: transform $transition;
+
+  &::after {
+    content: '';
+
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+
+    width: 8px;
+    height: 8px;
+    border-top: 1px solid $c-accent;
+    border-left: 1px solid $c-accent;
+  }
+
+  &:hover {
+    transform: scale(1.25);
+  }
+}

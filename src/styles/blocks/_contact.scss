@@ -1,0 +1,51 @@
+.contact {
+  padding: 60px 0;
+  background: $c-bg;
+
+  &__container {
+    @extend %container;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+
+    @include on-desktop {
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+  }
+
+  &__hello {
+    margin: 0 0 8px;
+    font-size: 12px;
+    color: $c-accent;
+  }
+
+  &__text {
+    margin: 24px 0 48px;
+    font-size: 14px;
+    color: $c-muted;
+  }
+
+  &__link {
+    cursor: pointer;
+
+    display: block;
+
+    width: fit-content;
+
+    font-size: 14px;
+    line-height: 1.6;
+    color: $c-muted;
+
+    transition: color $transition;
+
+    &:hover {
+      color: $c-accent;
+    }
+
+    &--phone {
+      margin-bottom: 4px;
+    }
+  }
+}

@@ -1,0 +1,63 @@
+.hero {
+  overflow: hidden;
+
+  min-height: 600px;
+  padding-top: 120px;
+  padding-bottom: 80px;
+
+  background: linear-gradient(135deg, $c-bg-alt, $c-bg 60%);
+
+  &__container {
+    @extend %container;
+
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+
+    @include on-desktop {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
+  &__content {
+    max-width: 420px;
+  }
+
+  &__text {
+    margin: 24px 0 16px;
+    color: $c-muted;
+  }
+
+  &__price {
+    margin: 0 0 24px;
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  &__title {
+    @include on-desktop {
+      font-size: 40px;
+    }
+  }
+
+  &__accent {
+    display: block;
+  }
+
+  &__image {
+    width: 140%;
+    max-width: none;
+    margin: -40px -20%;
+
+    @include on-tablet {
+      width: 811px;
+      margin: -120px -150px;
+    }
+
+    @include on-desktop {
+      margin: -140px -260px -140px -240px;
+    }
+  }
+}
