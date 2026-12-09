@@ -1,0 +1,28 @@
+.header {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  right: 0;
+  left: 0;
+
+  &__container {
+    @extend %container;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  &__nav {
+    display: none;
+
+    @include on-tablet {
+      display: block;
+      margin-right: 40px;
+      margin-left: auto;
+    }
+  }
+}
