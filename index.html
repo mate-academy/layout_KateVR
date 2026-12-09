@@ -32,7 +32,20 @@
           <span class="logo__vr">VR</span>
         </a>
 
-        <nav class="nav header__nav">
+        <button
+          type="button"
+          class="burger"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          <span class="burger__line"></span>
+        </button>
+
+        <nav
+          class="nav header__nav"
+          id="menu"
+        >
           <ul class="nav__list">
             <li class="nav__item">
               <a
@@ -181,6 +194,14 @@
               alt="KAT Loco sensor attached to a belt"
               class="product__image"
             />
+            <button
+              type="button"
+              class="play product__cover-play"
+              data-video-id="FMoP7Dxvtqs"
+              aria-label="Play video"
+            >
+              <span class="play__icon"></span>
+            </button>
           </div>
 
           <div class="product__content">
@@ -197,6 +218,7 @@
             <button
               type="button"
               class="play product__play"
+              data-video-id="FMoP7Dxvtqs"
             >
               <span class="play__icon"></span>
               <span class="play__label">Play Video</span>
@@ -557,6 +579,19 @@
         </ul>
       </div>
     </footer>
+
+    <div
+      class="video"
+      id="video"
+      hidden
+    >
+      <button
+        type="button"
+        class="video__close"
+        aria-label="Close video"
+      ></button>
+      <div class="video__frame"></div>
+    </div>
 
     <script
       type="module"

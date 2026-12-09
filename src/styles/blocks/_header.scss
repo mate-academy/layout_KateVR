@@ -17,12 +17,107 @@
   }
 
   &__nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+
+    display: none;
+
+    padding: 16px;
+
+    background: $c-bg-alt;
+
+    @include on-tablet {
+      position: static;
+
+      display: block;
+
+      margin-right: 40px;
+      margin-left: auto;
+      padding: 0;
+
+      background: none;
+    }
+  }
+
+  &--open &__nav {
+    display: block;
+  }
+
+  &__button {
     display: none;
 
     @include on-tablet {
-      display: block;
-      margin-right: 40px;
-      margin-left: auto;
+      display: inline-flex;
     }
+  }
+}
+
+.burger {
+  cursor: pointer;
+
+  position: relative;
+
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0;
+  border: none;
+
+  background: none;
+
+  &::before {
+    top: 9px;
+  }
+
+  &::after {
+    top: 21px;
+  }
+
+  &__line,
+  &::before,
+  &::after {
+    content: '';
+
+    position: absolute;
+    left: 4px;
+
+    width: 24px;
+    height: 2px;
+
+    background: $c-text;
+
+    transition:
+      transform $transition,
+      opacity $transition;
+  }
+
+  &__line {
+    top: 15px;
+  }
+
+  &:hover &__line,
+  &:hover::before,
+  &:hover::after {
+    background: $c-accent;
+  }
+
+  @include on-tablet {
+    display: none;
+  }
+}
+
+.header--open .burger {
+  &::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  &::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .burger__line {
+    opacity: 0;
   }
 }
